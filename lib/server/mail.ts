@@ -17,6 +17,8 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
 
 async function send(to: string, subject: string, html: string, text: string, replyTo?: string) {
   if (!mailReady()) {
+    // Vercel has no disk to keep files on: note it in the logs instead. The admin page shows download links to copy.
+    if (process.env.VERCEL) { console.log(`[mail not set up] would send "${subject}" to ${to.replace(/^(.{2})[^@]*/, '$1•••')}`); return { saved: null }; }
     const dir = join(PRIVATE, 'outbox'); mkdirSync(dir, { recursive: true });
     const file = join(dir, `${new Date().toISOString().replace(/[:.]/g, '-')}-${to.replace(/[^a-z0-9@._-]/gi, '_')}.html`);
     writeFileSync(file, `<!-- To: ${esc(to)}\n     Subject: ${esc(subject)} -->\n${html}`);

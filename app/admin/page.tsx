@@ -18,7 +18,7 @@ export default async function Admin({ searchParams }: PageProps<'/admin'>) {
   await connection();
   if (!adminReady()) return <main className="wrap login"><div className="panel"><h1 className="h3">Admin is switched off</h1><p>Set <code>ADMIN_PASSWORD</code> and a long <code>SESSION_SECRET</code> in <code>.env.local</code>, then restart the server.</p></div></main>;
   if (!(await isAdmin())) return <main className="wrap login"><AdminLogin /></main>;
-  const q = await searchParams, tab = TABS.find((t) => t.id === q.show)?.id ?? 'waiting', list = orders.list(tab), counts = orders.counts();
+  const q = await searchParams, tab = TABS.find((t) => t.id === q.show)?.id ?? 'waiting', [list, counts] = await Promise.all([orders.list(tab), orders.counts()]);
   return (
     <main className="wrap admin">
       <div className="admin-bar">

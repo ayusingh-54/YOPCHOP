@@ -4,13 +4,18 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "node scripts/samples.mjs",
     "dev": "next dev --port 4320",
+    "prebuild": "node scripts/samples.mjs",
     "build": "next build",
     "start": "next start --port 4320",
     "typecheck": "tsc --noEmit",
-    "packs": "node scripts/packs.mjs"
+    "packs": "node scripts/packs.mjs",
+    "packs:upload": "node --env-file=.env.local scripts/upload-packs.mjs"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "@vercel/blob": "^2.9.0",
     "fflate": "^0.8.4",
     "next": "^16.5.1",
     "nodemailer": "^10.6.7",

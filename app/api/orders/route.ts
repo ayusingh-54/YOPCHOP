@@ -1,8 +1,7 @@
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { MAX_SHOT_BYTES, upi } from '@/lib/config';
 import { packById } from '@/lib/packs';
-import { orders, PRIVATE, type Order } from '@/lib/server/db';
+import { orders, type Order } from '@/lib/server/db';
+import { saveShot } from '@/lib/server/files';
 import { mail } from '@/lib/server/mail';
 import { caller, orderId, sameOrigin, token, tooMany } from '@/lib/server/security';
 
@@ -33,12 +32,12 @@ export async function POST(req: Request) {
   if (shot.size > MAX_SHOT_BYTES) return bad('That image is over 5 MB. Crop it or send a smaller screenshot.');
   const bytes = new Uint8Array(await shot.arrayBuffer()), ext = imageType(bytes);
   if (!ext) return bad('The screenshot must be a PNG, JPG or WebP image.');
-  if (orders.recentFrom(email, ip, Date.now() - 3600e3) >= 5) return bad('You’ve sent several orders in the last hour. We’ll check those first.', 429);
+  if ((await orders.recentFrom(email, ip, Date.now() - 3600e3)) >= 5) return bad('You’ve sent several orders in the last hour. We’ll check those first.', 429);
 
-  const id = orderId(), dir = join(PRIVATE, 'uploads'); mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, `${id}.${ext}`), bytes);
+  const id = orderId();
   const o: Order = { id, key: token(12), pack: pack.id, name, email, utr, shot: `${id}.${ext}`, state: 'waiting', note: '', created: Date.now(), decided: null, linkHash: null, linkExpires: null, downloads: 0, ip };
-  orders.add(o);
+  try { await saveShot(o.shot, bytes); await orders.add(o); }
+  catch (e) { console.error('[order] could not save', id, e); return bad('We couldn’t save your order just now. Try again in a minute.', 503); }
   // The order is saved either way. An email that fails is logged, not shown to the buyer as a failed order.
   await Promise.allSettled([mail.received(o), mail.newOrder(o)]).then((r) => r.forEach((x) => x.status === 'rejected' && console.error('[mail]', id, x.reason)));
   return Response.json({ id, key: o.key });

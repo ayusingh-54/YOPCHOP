@@ -13,7 +13,7 @@ const hide = (e: string) => e.replace(/^(.{2})[^@]*(@.*)$/, (_, a, b) => `${a}â€
 
 /** The order page the buyer lands on, and the one linked from every email. The `k` key keeps strangers out. */
 export default async function OrderPage({ params, searchParams }: PageProps<'/order/[id]'>) {
-  const { id } = await params, q = await searchParams, o = orders.get(id);
+  const { id } = await params, q = await searchParams, o = await orders.get(id);
   if (!o || q.k !== o.key) notFound();
   const pack = packById(o.pack), late = o.state === 'waiting' && Date.now() - o.created > CHECK_MINUTES * 60e3;
   const badge = o.state === 'sent' ? ['badge badge-sent', 'Sent'] : o.state === 'rejected' ? ['badge badge-rejected', 'Needs your reply'] : ['badge', 'Checking payment'];

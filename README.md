@@ -9,7 +9,7 @@ cd D:\SkillShop
 npm run dev
 ```
 
-Open http://localhost:4320. The orders page is http://localhost:4320/admin (the password is `ADMIN_PASSWORD` in `.env.local`).
+Open http://localhost:4320. The orders page is http://localhost:4320/admin (the password is `ADMIN_PASSWORD` in `.env.local`). Local runs use the same cloud database and file store as the live site.
 
 ## Settings (`.env.local`)
 
@@ -29,18 +29,27 @@ Put the video in `public/samples/<pack-id>.mp4`, for example `public/samples/lin
 
 Pack IDs: starter, writing-essentials, content-calendar-and-planning, video-creation, instagram-and-reels, tiktok, youtube, linkedin, x-twitter, threads, facebook, pinterest, visual-design, ai-voice-and-music, growth-and-engagement, analytics-and-optimization, agency-starter.
 
-On the live site (`npm run build` + `npm start`), run the build again after adding videos.
+Commit and push the video; Vercel redeploys and the pack shows it.
 
 ## Where things are
 
-- `private/packs/`: the original pack ZIPs.
-- `private/dist/`: the ZIPs buyers get. Each has LICENSE.txt and CREDITS.txt added. Rebuild them with `npm run packs`.
-- `data/packs.json`: the catalogue the site shows. It's made by `npm run packs`. Edit skill names and descriptions in `data/overrides.json`.
-- `private/shop.db`: orders. `private/uploads/`: payment screenshots.
-- Nothing in `private/` is served to the web. Back it up.
+- **Live site:** Vercel project `yopchop`. Every push to `main` on GitHub deploys it.
+- **Orders:** the Neon Postgres database `yopchop-db` (`DATABASE_URL`).
+- **Payment screenshots and the ZIPs buyers download:** the private Vercel Blob store `yopchop-files` (`BLOB_READ_WRITE_TOKEN`). Nothing in it has a public address.
+- `private/packs/`: the original pack ZIPs. `private/dist/`: the ZIPs buyers get, with LICENSE.txt and CREDITS.txt added. Neither goes to GitHub.
+- `data/packs.json`: the catalogue the site shows. Edit skill names and descriptions in `data/overrides.json`, then run `npm run packs`.
 
-## Before going live
+After changing the packs, upload them again:
 
-- The site needs a server with a disk that keeps files between restarts (a small VPS, Railway or Render with a volume). Serverless hosting such as Vercel loses the order database and screenshots.
-- Set every setting above, including `SITE_URL` with https.
-- The skills come from the MIT-licensed Social Media Skills project by Frank Heijdenrijk. Keep the credit in the footer and the LICENSE.txt in every ZIP.
+```powershell
+npm run packs
+npm run packs:upload
+```
+
+## Settings on Vercel
+
+Change them in the Vercel dashboard (project yopchop → Settings → Environment Variables), then redeploy. `vercel env pull .env.local` copies them to this computer, so local runs use the same database and store.
+
+Still to add: `UPI_ID` (orders stay closed until it is set), `ADMIN_EMAIL`, and the `SMTP_…` email settings. Until email is set up, nothing is emailed: after you press Send on /admin, copy the link it shows and send it to the buyer yourself.
+
+The skills come from the MIT-licensed Social Media Skills project by Frank Heijdenrijk. Keep the credit in the footer and the LICENSE.txt in every ZIP.
