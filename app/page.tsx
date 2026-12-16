@@ -4,6 +4,7 @@ import { Frame } from '@/components/frame';
 import { PacksGrid } from '@/components/packs-grid';
 import { CHECK_MINUTES, PRICE_TEXT } from '@/lib/config';
 import { GROUPS, PACKS, UNIQUE_SKILLS } from '@/lib/packs';
+import { mediaOf } from '@/lib/media';
 import { sampleOf } from '@/lib/samples';
 
 const FAQ: [string, string][] = [
@@ -18,7 +19,7 @@ const FAQ: [string, string][] = [
 
 export default function Home() {
   const card = (id: string) => { const s = sampleOf(id); return <Frame id={id} video={s.video} poster={s.poster} />; };
-  const cards = PACKS.map((p) => ({ id: p.id, title: p.title, tagline: p.tagline, group: p.group, count: p.skills.length, frame: card(p.id) }));
+  const cards = PACKS.map((p) => ({ id: p.id, title: p.title, tagline: p.tagline, group: p.group, count: p.skills.length, media: mediaOf(p.id) }));
   return (
     <>
       <Head />
@@ -52,7 +53,7 @@ export default function Home() {
 
         <section className="sec" id="packs">
           <div className="wrap">
-            <div className="sec-head"><h2 className="h2">The packs</h2><p className="lede">Each pack is a set of skills that work together. New to this? Start with the Starter Kit: it sets up the brand profile every other skill reads.</p></div>
+            <div className="sec-head"><h2 className="h2">The packs</h2><p className="lede">Each pack is a set of skills that work together. Point at a pack to see it move. New to this? Start with the Starter Kit: it sets up the brand profile every other skill reads.</p></div>
             <PacksGrid cards={cards} groups={GROUPS} price={PRICE_TEXT} />
           </div>
         </section>

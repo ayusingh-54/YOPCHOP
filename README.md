@@ -31,6 +31,10 @@ Pack IDs: starter, writing-essentials, content-calendar-and-planning, video-crea
 
 Commit and push the video; Vercel redeploys and the pack shows it.
 
+## Pack photos and videos
+
+Each pack has a profile photo and a profile video in `public/media/<pack-id>.jpg` and `.mp4`: short, silent 640px loops. They are stock clips from Mixkit under the Mixkit Stock Video Free License, which allows commercial use; `data/media.json` records where each came from. To swap one, replace both files (keep them small) and push. These are illustrations; real examples of what a pack makes go in `public/samples/` (above).
+
 ## Where things are
 
 - **Live site:** Vercel project `yopchop`. Every push to `main` on GitHub deploys it.
