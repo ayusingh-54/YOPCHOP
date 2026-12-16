@@ -1,0 +1,17 @@
+import { mail, mailReady } from '@/lib/server/mail';
+import { isAdmin, sameOrigin } from '@/lib/server/security';
+
+/** Sends one test email to ADMIN_EMAIL and reports what the mail server said if it fails. */
+export async function POST() {
+  if (!(await sameOrigin())) return Response.json({ error: 'Use the admin page on this website.' }, { status: 403 });
+  if (!(await isAdmin())) return Response.json({ error: 'Sign in to the admin page first.' }, { status: 401 });
+  const to = process.env.ADMIN_EMAIL;
+  if (!to) return Response.json({ error: 'ADMIN_EMAIL is not set.' }, { status: 400 });
+  if (!mailReady()) return Response.json({ error: 'Email isn’t set up: SMTP_HOST, SMTP_USER and SMTP_PASS are all needed.' }, { status: 400 });
+  try { await mail.test(to); return Response.json({ ok: true, to: to.replace(/^(.{2})[^@]*/, '$1•••') }); }
+  catch (e) {
+    console.error('[mail test]', e);
+    const why = e instanceof Error ? e.message.split('\n')[0].slice(0, 200) : 'unknown error';
+    return Response.json({ error: `The mail server refused it: ${why}. Check the Gmail app password.` }, { status: 502 });
+  }
+}

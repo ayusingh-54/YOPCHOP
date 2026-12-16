@@ -25,6 +25,22 @@ export function SignOut() {
   return <button className="btn btn-ghost btn-sm" onClick={async () => { await fetch('/api/admin/logout', { method: 'POST' }); router.refresh(); }}>Sign out</button>;
 }
 
+/** Sends one test email to the admin address. */
+export function TestMail() {
+  const [state, setState] = useState<'' | 'busy' | 'ok'>(''), [error, setError] = useState('');
+  async function go() {
+    setState('busy'); setError('');
+    const r = await fetch('/api/admin/test-mail', { method: 'POST' }).catch(() => null), b = await r?.json().catch(() => null);
+    if (r?.ok) setState('ok'); else { setState(''); setError(b?.error ?? 'Couldn’t reach the server. Try again.'); }
+  }
+  return (
+    <span className="test-mail">
+      <button className="btn btn-ghost btn-sm" onClick={go} disabled={state === 'busy'}>{state === 'busy' ? 'Sending…' : state === 'ok' ? 'Sent. Check your inbox' : 'Send test email'}</button>
+      {error && <span className="err" role="alert">{error}</span>}
+    </span>
+  );
+}
+
 /** Send (or send again) and Problem, with the link shown when email is not set up. */
 export function OrderActions({ id, state }: { id: string; state: string }) {
   const router = useRouter();

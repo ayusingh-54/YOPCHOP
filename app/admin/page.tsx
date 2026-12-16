@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { connection } from 'next/server';
-import { AdminLogin, OrderActions, SignOut } from '@/components/admin';
+import { AdminLogin, OrderActions, SignOut, TestMail } from '@/components/admin';
 import { Mark } from '@/components/chrome';
 import { CHECK_MINUTES, LINK_USES, upi } from '@/lib/config';
 import { packById } from '@/lib/packs';
@@ -24,9 +24,10 @@ export default async function Admin({ searchParams }: PageProps<'/admin'>) {
       <div className="admin-bar">
         <Link href="/" className="brand"><Mark /></Link>
         <div className="counts">{TABS.map((t) => <Link key={t.id} href={`/admin?show=${t.id}`} className="pill" style={t.id === tab ? { background: 'var(--ink)', color: '#fff' } : undefined}>{t.label}{t.id !== 'all' ? ` · ${counts[t.id] ?? 0}` : ''}</Link>)}</div>
+        {mailReady() && process.env.ADMIN_EMAIL && <TestMail />}
         <SignOut />
       </div>
-      {!mailReady() && <p className="note">Email isn’t set up, so emails are saved in <code>private/outbox</code> instead of being sent. After you press Send, copy the link shown and send it yourself, or add the SMTP settings to <code>.env.local</code>.</p>}
+      {!mailReady() && <p className="note">Email isn’t set up, so emails are saved in <code>private/outbox</code> instead of being sent. After you press Send, copy the link shown and send it yourself, or add the SMTP settings (on the live site: in the Vercel project’s settings, then redeploy).</p>}
       {!upi().id && <p className="note">No UPI ID is set, so the checkout shows no QR code. Add <code>UPI_ID</code> and <code>UPI_NAME</code> to <code>.env.local</code>.</p>}
       {list.length === 0 ? <div className="panel"><p className="lede">{tab === 'waiting' ? 'Nothing to check. New orders appear here, oldest first.' : 'No orders here yet.'}</p></div> : (
         <div className="orders">

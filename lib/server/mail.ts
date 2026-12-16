@@ -61,6 +61,11 @@ export const mail = {
     `<p>Payment confirmed for order <b>${o.id}</b>. Download your ZIP with the button below.</p><p>The link works for ${LINK_DAYS} days and up to ${LINK_USES} downloads. Save the ZIP somewhere safe.</p><p><b>Next:</b> unzip it, then upload each skill ZIP to Claude (Customize → Skills → Create skill) in the order listed in README.txt. Step-by-step guide for every app: <a href="${siteUrl()}/install" style="color:#3442e8">${esc(siteUrl().replace(/^https?:\/\//, ''))}/install</a></p>`,
     { href: link, label: 'Download the ZIP' }), `Payment confirmed for order ${o.id}. Download your ${title(o)} pack: ${link}\nThe link works for ${LINK_DAYS} days and up to ${LINK_USES} downloads. Install guide: ${siteUrl()}/install`),
 
+  /** From the admin page, to check the email settings work. */
+  test: (to: string) => send(to, 'Test email from Yapchop Skills', layout('Email is working',
+    `<p>This test was sent from the admin page. New-order alerts will arrive at this address, and buyers will get their download links from it.</p>`,
+    { href: `${siteUrl()}/admin`, label: 'Open orders' }), `Email is working. New-order alerts will arrive at this address. ${siteUrl()}/admin`),
+
   /** When the payment cannot be matched. */
   problem: (o: Order) => send(o.email, `About your order ${o.id}`, layout('We couldn’t confirm your payment yet',
     `<p>Order <b>${o.id}</b> (${esc(title(o))} pack).</p><p>${esc(o.note)}</p><p>Reply to this email with a clearer screenshot or the 12-digit UPI reference number and we’ll send your pack as soon as it matches.</p>`,

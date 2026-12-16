@@ -604,3 +604,4 @@ textarea.input { padding: 12px 16px; min-height: 90px; resize: vertical; }
 .hs-pan-handle { position: absolute; right: -44%; top: 22%; width: 48%; height: 8%; border-radius: 6px; background: linear-gradient(180deg, #4a4f66, #22263a); }
 @media (prefers-reduced-motion: reduce) { .hs-ring { animation: none !important; opacity: .5; } }
 .pack-phone { width: min(320px, 100%); margin-inline: auto; }
+.test-mail { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
