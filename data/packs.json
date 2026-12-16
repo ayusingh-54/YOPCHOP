@@ -1,0 +1,1270 @@
+[
+ {
+  "id": "starter",
+  "title": "Social Media Starter Kit",
+  "tagline": "Everything you need your first week",
+  "blurb": "The essentials: set up your brand, find your voice, plan your themes, write your first posts, and schedule them.",
+  "order": [
+   "brand-profile",
+   "voice-builder",
+   "audience-research",
+   "content-pillars",
+   "content-calendar",
+   "hook-writer",
+   "caption-writer",
+   "scheduling-and-queue"
+  ],
+  "skills": [
+   {
+    "id": "brand-profile",
+    "name": "Brand Profile",
+    "line": "Sets up your brand profile once: who you are, who you serve, how you sound. Every other skill reads it.",
+    "files": 7
+   },
+   {
+    "id": "voice-builder",
+    "name": "Voice Builder",
+    "line": "Studies your real posts and writes a voice guide, so the AI writes like you instead of like a chatbot.",
+    "files": 7
+   },
+   {
+    "id": "audience-research",
+    "name": "Audience Research",
+    "line": "Builds a clear picture of the people you post for: what they want, what they ask, what stops their scroll.",
+    "files": 6
+   },
+   {
+    "id": "content-pillars",
+    "name": "Content Pillars",
+    "line": "Picks the 3 to 5 themes you keep coming back to, so you always know what to post about.",
+    "files": 6
+   },
+   {
+    "id": "content-calendar",
+    "name": "Content Calendar",
+    "line": "Turns your themes into a weekly posting rhythm: what goes out on which day and which platform.",
+    "files": 6
+   },
+   {
+    "id": "hook-writer",
+    "name": "Hook Writer",
+    "line": "Writes the first line or first three seconds that make people stop, without promising what the post cannot deliver.",
+    "files": 6
+   },
+   {
+    "id": "caption-writer",
+    "name": "Caption Writer",
+    "line": "Writes captions for Instagram, LinkedIn, TikTok, YouTube and more, in your voice and each platform’s style.",
+    "files": 7
+   },
+   {
+    "id": "scheduling-and-queue",
+    "name": "Scheduling and Queue",
+    "line": "Schedules or publishes finished posts to your accounts through WoopSocial (needs a WoopSocial account).",
+    "files": 7
+   }
+  ],
+  "rank": 1,
+  "group": "start"
+ },
+ {
+  "id": "writing-essentials",
+  "title": "Post Writing Essentials",
+  "tagline": "Posts that sound like you, not like AI",
+  "blurb": "The core writing craft: hooks, captions, text posts, threads, carousels, and the storytelling that carries them.",
+  "order": [
+   "brand-profile",
+   "voice-builder",
+   "writing-style-and-tone",
+   "hook-writer",
+   "caption-writer",
+   "text-post-and-microblog",
+   "thread-writer",
+   "carousel-writer",
+   "storytelling-and-narrative",
+   "scheduling-and-queue"
+  ],
+  "skills": [
+   {
+    "id": "brand-profile",
+    "name": "Brand Profile",
+    "line": "Sets up your brand profile once: who you are, who you serve, how you sound. Every other skill reads it.",
+    "files": 7
+   },
+   {
+    "id": "voice-builder",
+    "name": "Voice Builder",
+    "line": "Studies your real posts and writes a voice guide, so the AI writes like you instead of like a chatbot.",
+    "files": 7
+   },
+   {
+    "id": "writing-style-and-tone",
+    "name": "Writing Style and Tone",
+    "line": "Edits drafts so they read as written by a person: rhythm, specifics, and the right tone.",
+    "files": 6
+   },
+   {
+    "id": "hook-writer",
+    "name": "Hook Writer",
+    "line": "Writes the first line or first three seconds that make people stop, without promising what the post cannot deliver.",
+    "files": 6
+   },
+   {
+    "id": "caption-writer",
+    "name": "Caption Writer",
+    "line": "Writes captions for Instagram, LinkedIn, TikTok, YouTube and more, in your voice and each platform’s style.",
+    "files": 7
+   },
+   {
+    "id": "text-post-and-microblog",
+    "name": "Text Posts",
+    "line": "Writes standalone text posts for LinkedIn, X, Threads and Facebook, and fixes ones that flopped.",
+    "files": 6
+   },
+   {
+    "id": "thread-writer",
+    "name": "Thread Writer",
+    "line": "Turns one idea into a thread on X or Threads that keeps people reading to the last post.",
+    "files": 6
+   },
+   {
+    "id": "carousel-writer",
+    "name": "Carousel Writer",
+    "line": "Writes swipeable carousels for Instagram, LinkedIn and TikTok, slide by slide.",
+    "files": 7
+   },
+   {
+    "id": "storytelling-and-narrative",
+    "name": "Storytelling and Narrative",
+    "line": "Gives posts a story shape (tension, change, payoff) so they stick and get shared.",
+    "files": 6
+   },
+   {
+    "id": "scheduling-and-queue",
+    "name": "Scheduling and Queue",
+    "line": "Schedules or publishes finished posts to your accounts through WoopSocial (needs a WoopSocial account).",
+    "files": 7
+   }
+  ],
+  "rank": 2,
+  "group": "make"
+ },
+ {
+  "id": "content-calendar-and-planning",
+  "title": "Content Calendar & Planning",
+  "tagline": "Never miss a Monday",
+  "blurb": "Build a living content calendar, batch a month of content in one sitting, and plan campaigns and seasonal moments.",
+  "order": [
+   "brand-profile",
+   "voice-builder",
+   "content-pillars",
+   "content-calendar",
+   "batch-content-plan",
+   "idea-generation-and-ideation",
+   "seasonal-and-moment-marketing",
+   "campaign-and-launch-planning",
+   "scheduling-and-queue"
+  ],
+  "skills": [
+   {
+    "id": "brand-profile",
+    "name": "Brand Profile",
+    "line": "Sets up your brand profile once: who you are, who you serve, how you sound. Every other skill reads it.",
+    "files": 7
+   },
+   {
+    "id": "voice-builder",
+    "name": "Voice Builder",
+    "line": "Studies your real posts and writes a voice guide, so the AI writes like you instead of like a chatbot.",
+    "files": 7
+   },
+   {
+    "id": "content-pillars",
+    "name": "Content Pillars",
+    "line": "Picks the 3 to 5 themes you keep coming back to, so you always know what to post about.",
+    "files": 6
+   },
+   {
+    "id": "content-calendar",
+    "name": "Content Calendar",
+    "line": "Turns your themes into a weekly posting rhythm: what goes out on which day and which platform.",
+    "files": 6
+   },
+   {
+    "id": "batch-content-plan",
+    "name": "Batch Content Plan",
+    "line": "Plans a full week or month of posts in one sitting, balanced and ready to schedule.",
+    "files": 6
+   },
+   {
+    "id": "idea-generation-and-ideation",
+    "name": "Idea Generation",
+    "line": "Builds an idea bank so you never stare at an empty calendar again.",
+    "files": 6
+   },
+   {
+    "id": "seasonal-and-moment-marketing",
+    "name": "Seasonal and Moment Marketing",
+    "line": "Maps the festivals, seasons and moments that fit your brand and plans for them early.",
+    "files": 6
+   },
+   {
+    "id": "campaign-and-launch-planning",
+    "name": "Campaign and Launch Planning",
+    "line": "Plans a launch or campaign week by week, channel by channel.",
+    "files": 6
+   },
+   {
+    "id": "scheduling-and-queue",
+    "name": "Scheduling and Queue",
+    "line": "Schedules or publishes finished posts to your accounts through WoopSocial (needs a WoopSocial account).",
+    "files": 7
+   }
+  ],
+  "rank": 3,
+  "group": "run"
+ },
+ {
+  "id": "video-creation",
+  "title": "Video Creation Studio",
+  "tagline": "Script to published video, end to end",
+  "blurb": "From script to published video: the short-form scripting craft, on-camera delivery, AI video tools, and clipping.",
+  "order": [
+   "brand-profile",
+   "voice-builder",
+   "short-form-video-script",
+   "scripting-and-storyboarding",
+   "talking-head-and-piece-to-camera",
+   "ai-video",
+   "veo-3",
+   "runway",
+   "captions-and-clipping",
+   "thumbnail-design",
+   "scheduling-and-queue"
+  ],
+  "skills": [
+   {
+    "id": "brand-profile",
+    "name": "Brand Profile",
+    "line": "Sets up your brand profile once: who you are, who you serve, how you sound. Every other skill reads it.",
+    "files": 7
+   },
+   {
+    "id": "voice-builder",
+    "name": "Voice Builder",
+    "line": "Studies your real posts and writes a voice guide, so the AI writes like you instead of like a chatbot.",
+    "files": 7
+   },
+   {
+    "id": "short-form-video-script",
+    "name": "Short-Form Video Script",
+    "line": "Scripts Reels, TikToks and Shorts for watch-through: hook, pacing, ending and on-screen text.",
+    "files": 6
+   },
+   {
+    "id": "scripting-and-storyboarding",
+    "name": "Scripting and Storyboarding",
+    "line": "Turns a video idea into a shoot plan: script, storyboard, shot list and paper edit.",
+    "files": 6
+   },
+   {
+    "id": "talking-head-and-piece-to-camera",
+    "name": "Talking to Camera",
+    "line": "Coaches you on camera: framing, delivery, teleprompter use, and looking like yourself.",
+    "files": 6
+   },
+   {
+    "id": "ai-video",
+    "name": "AI Video",
+    "line": "Picks the right AI video tool for the job and writes the brief for B-roll, avatars or clips.",
+    "files": 6
+   },
+   {
+    "id": "veo-3",
+    "name": "Veo 3",
+    "line": "Writes prompts for Google Veo to generate or animate short clips for posts.",
+    "files": 7
+   },
+   {
+    "id": "runway",
+    "name": "Runway",
+    "line": "Writes Runway prompts for exact camera moves, the same character across shots, and restyled footage.",
+    "files": 7
+   },
+   {
+    "id": "captions-and-clipping",
+    "name": "Captions and Clipping",
+    "line": "Cuts long videos into Shorts and adds sound-off captions, with Opus Clip, CapCut or Submagic.",
+    "files": 7
+   },
+   {
+    "id": "thumbnail-design",
+    "name": "Thumbnail Design",
+    "line": "Plans YouTube thumbnails that read on a phone and earn the click honestly.",
+    "files": 6
+   },
+   {
+    "id": "scheduling-and-queue",
+    "name": "Scheduling and Queue",
+    "line": "Schedules or publishes finished posts to your accounts through WoopSocial (needs a WoopSocial account).",
+    "files": 7
+   }
+  ],
+  "rank": 4,
+  "group": "make"
+ },
+ {
+  "id": "instagram-and-reels",
+  "title": "Instagram & Reels Growth",
+  "tagline": "Own the grid, win the watch-through",
+  "blurb": "Instagram growth, Reels scripts that hold watch-through, Stories, carousels, and the keyword SEO layer.",
+  "order": [
+   "brand-profile",
+   "voice-builder",
+   "instagram-growth",
+   "instagram-seo",
+   "reels-script",
+   "instagram-reels-publishing",
+   "story-writer",
+   "carousel-writer",
+   "hashtag-strategy",
+   "scheduling-and-queue"
+  ],
+  "skills": [
+   {
+    "id": "brand-profile",
+    "name": "Brand Profile",
+    "line": "Sets up your brand profile once: who you are, who you serve, how you sound. Every other skill reads it.",
+    "files": 7
+   },
+   {
+    "id": "voice-builder",
+    "name": "Voice Builder",
+    "line": "Studies your real posts and writes a voice guide, so the AI writes like you instead of like a chatbot.",
+    "files": 7
+   },
+   {
+    "id": "instagram-growth",
+    "name": "Instagram Growth",
+    "line": "Finds where your Instagram growth is stuck (reach, follows, saves or shares) and fixes it.",
+    "files": 6
+   },
+   {
+    "id": "instagram-seo",
+    "name": "Instagram SEO",
+    "line": "Makes your posts and profile show up in Instagram search with the right keywords.",
+    "files": 6
+   },
+   {
+    "id": "reels-script",
+    "name": "Reels Script",
+    "line": "Writes Instagram Reels scripts built around a 3-second hook, watch-through and shares.",
+    "files": 8
+   },
+   {
+    "id": "instagram-reels-publishing",
+    "name": "Instagram Reels Publishing",
+    "line": "Publishes a finished Reel correctly: cover, caption, settings and timing.",
+    "files": 6
+   },
+   {
+    "id": "story-writer",
+    "name": "Story Writer",
+    "line": "Writes Instagram and Facebook Story sequences with polls, quizzes, questions and links.",
+    "files": 6
+   },
+   {
+    "id": "carousel-writer",
+    "name": "Carousel Writer",
+    "line": "Writes swipeable carousels for Instagram, LinkedIn and TikTok, slide by slide.",
+    "files": 7
+   },
+   {
+    "id": "hashtag-strategy",
+    "name": "Hashtag Strategy",
+    "line": "Chooses a small set of useful hashtags and keywords instead of thirty random ones.",
+    "files": 6
+   },
+   {
+    "id": "scheduling-and-queue",
+    "name": "Scheduling and Queue",
+    "line": "Schedules or publishes finished posts to your accounts through WoopSocial (needs a WoopSocial account).",
+    "files": 7
+   }
+  ],
+  "rank": 10,
+  "group": "platform"
+ },
+ {
+  "id": "tiktok",
+  "title": "TikTok Growth",
+  "tagline": "Built for the FYP",
+  "blurb": "TikTok growth, scripts built for completion rate, photo mode, publishing config, and riding trends safely.",
+  "order": [
+   "brand-profile",
+   "voice-builder",
+   "tiktok-growth",
+   "tiktok-script",
+   "tiktok-video-publishing",
+   "tiktok-photo-mode",
+   "hook-writer",
+   "trend-jacking",
+   "scheduling-and-queue"
+  ],
+  "skills": [
+   {
+    "id": "brand-profile",
+    "name": "Brand Profile",
+    "line": "Sets up your brand profile once: who you are, who you serve, how you sound. Every other skill reads it.",
+    "files": 7
+   },
+   {
+    "id": "voice-builder",
+    "name": "Voice Builder",
+    "line": "Studies your real posts and writes a voice guide, so the AI writes like you instead of like a chatbot.",
+    "files": 7
+   },
+   {
+    "id": "tiktok-growth",
+    "name": "TikTok Growth",
+    "line": "Finds where your TikTok growth is stuck and fixes it, post by post.",
+    "files": 6
+   },
+   {
+    "id": "tiktok-script",
+    "name": "TikTok Script",
+    "line": "Writes TikTok scripts with a one-second hook, built for watch time and rewatches.",
+    "files": 8
+   },
+   {
+    "id": "tiktok-video-publishing",
+    "name": "TikTok Video Publishing",
+    "line": "Sets up a TikTok upload properly: caption, cover, privacy, duet and stitch, disclosure.",
+    "files": 7
+   },
+   {
+    "id": "tiktok-photo-mode",
+    "name": "TikTok Photo Mode",
+    "line": "Builds swipeable TikTok photo carousels and publishes them.",
+    "files": 7
+   },
+   {
+    "id": "hook-writer",
+    "name": "Hook Writer",
+    "line": "Writes the first line or first three seconds that make people stop, without promising what the post cannot deliver.",
+    "files": 6
+   },
+   {
+    "id": "trend-jacking",
+    "name": "Trend Jacking",
+    "line": "Spots trends, sounds and memes that fit your brand and rides them without looking desperate.",
+    "files": 6
+   },
+   {
+    "id": "scheduling-and-queue",
+    "name": "Scheduling and Queue",
+    "line": "Schedules or publishes finished posts to your accounts through WoopSocial (needs a WoopSocial account).",
+    "files": 7
+   }
+  ],
+  "rank": 11,
+  "group": "platform"
+ },
+ {
+  "id": "youtube",
+  "title": "YouTube Creator Kit",
+  "tagline": "Packaging, retention, and the click",
+  "blurb": "Long-form and Shorts: packaging-first thinking, retention-built scripts, metadata, and thumbnails that earn the click.",
+  "order": [
+   "brand-profile",
+   "voice-builder",
+   "youtube-long-form",
+   "youtube-shorts",
+   "youtube-publishing-and-metadata",
+   "thumbnail-design",
+   "scripting-and-storyboarding",
+   "scheduling-and-queue"
+  ],
+  "skills": [
+   {
+    "id": "brand-profile",
+    "name": "Brand Profile",
+    "line": "Sets up your brand profile once: who you are, who you serve, how you sound. Every other skill reads it.",
+    "files": 7
+   },
+   {
+    "id": "voice-builder",
+    "name": "Voice Builder",
+    "line": "Studies your real posts and writes a voice guide, so the AI writes like you instead of like a chatbot.",
+    "files": 7
+   },
+   {
+    "id": "youtube-long-form",
+    "name": "YouTube Long-Form",
+    "line": "Plans and scripts long YouTube videos for click-through and retention.",
+    "files": 7
+   },
+   {
+    "id": "youtube-shorts",
+    "name": "YouTube Shorts",
+    "line": "Plans and scripts YouTube Shorts, and explains why a Short flopped.",
+    "files": 7
+   },
+   {
+    "id": "youtube-publishing-and-metadata",
+    "name": "YouTube Titles and Metadata",
+    "line": "Writes YouTube titles, descriptions, tags and settings that help people find the video.",
+    "files": 7
+   },
+   {
+    "id": "thumbnail-design",
+    "name": "Thumbnail Design",
+    "line": "Plans YouTube thumbnails that read on a phone and earn the click honestly.",
+    "files": 6
+   },
+   {
+    "id": "scripting-and-storyboarding",
+    "name": "Scripting and Storyboarding",
+    "line": "Turns a video idea into a shoot plan: script, storyboard, shot list and paper edit.",
+    "files": 6
+   },
+   {
+    "id": "scheduling-and-queue",
+    "name": "Scheduling and Queue",
+    "line": "Schedules or publishes finished posts to your accounts through WoopSocial (needs a WoopSocial account).",
+    "files": 7
+   }
+  ],
+  "rank": 12,
+  "group": "platform"
+ },
+ {
+  "id": "linkedin",
+  "title": "LinkedIn Growth",
+  "tagline": "Thought leadership without the cringe",
+  "blurb": "Grow on LinkedIn: the growth system, posts that win the see-more tap, company pages, and strategic commenting.",
+  "order": [
+   "brand-profile",
+   "voice-builder",
+   "linkedin-growth",
+   "linkedin-post-writer",
+   "linkedin-company-pages",
+   "hook-writer",
+   "reply-and-comment-writer",
+   "text-post-and-microblog",
+   "scheduling-and-queue"
+  ],
+  "skills": [
+   {
+    "id": "brand-profile",
+    "name": "Brand Profile",
+    "line": "Sets up your brand profile once: who you are, who you serve, how you sound. Every other skill reads it.",
+    "files": 7
+   },
+   {
+    "id": "voice-builder",
+    "name": "Voice Builder",
+    "line": "Studies your real posts and writes a voice guide, so the AI writes like you instead of like a chatbot.",
+    "files": 7
+   },
+   {
+    "id": "linkedin-growth",
+    "name": "LinkedIn Growth",
+    "line": "A playbook for growing a personal LinkedIn profile: comments, newsletters, video and connections.",
+    "files": 6
+   },
+   {
+    "id": "linkedin-post-writer",
+    "name": "LinkedIn Post Writer",
+    "line": "Writes LinkedIn posts with a strong first line, built for dwell time and early comments.",
+    "files": 6
+   },
+   {
+    "id": "linkedin-company-pages",
+    "name": "LinkedIn Company Pages",
+    "line": "Grows a company page on LinkedIn, including getting employees to share.",
+    "files": 6
+   },
+   {
+    "id": "hook-writer",
+    "name": "Hook Writer",
+    "line": "Writes the first line or first three seconds that make people stop, without promising what the post cannot deliver.",
+    "files": 6
+   },
+   {
+    "id": "reply-and-comment-writer",
+    "name": "Reply and Comment Writer",
+    "line": "Writes replies, comments and DM answers that start real conversations.",
+    "files": 6
+   },
+   {
+    "id": "text-post-and-microblog",
+    "name": "Text Posts",
+    "line": "Writes standalone text posts for LinkedIn, X, Threads and Facebook, and fixes ones that flopped.",
+    "files": 6
+   },
+   {
+    "id": "scheduling-and-queue",
+    "name": "Scheduling and Queue",
+    "line": "Schedules or publishes finished posts to your accounts through WoopSocial (needs a WoopSocial account).",
+    "files": 7
+   }
+  ],
+  "rank": 13,
+  "group": "platform"
+ },
+ {
+  "id": "x-twitter",
+  "title": "X / Twitter Growth",
+  "tagline": "Win the timeline",
+  "blurb": "Grow on X: the growth system, threads that get read, sharp standalone posts, replies that borrow bigger audiences, and riding the timeline's trends.",
+  "order": [
+   "brand-profile",
+   "voice-builder",
+   "x-growth",
+   "thread-writer",
+   "text-post-and-microblog",
+   "hook-writer",
+   "reply-and-comment-writer",
+   "trend-jacking",
+   "scheduling-and-queue"
+  ],
+  "skills": [
+   {
+    "id": "brand-profile",
+    "name": "Brand Profile",
+    "line": "Sets up your brand profile once: who you are, who you serve, how you sound. Every other skill reads it.",
+    "files": 7
+   },
+   {
+    "id": "voice-builder",
+    "name": "Voice Builder",
+    "line": "Studies your real posts and writes a voice guide, so the AI writes like you instead of like a chatbot.",
+    "files": 7
+   },
+   {
+    "id": "x-growth",
+    "name": "X Growth",
+    "line": "A playbook for growing on X: replies, quote posts, long posts and whether Premium is worth it.",
+    "files": 6
+   },
+   {
+    "id": "thread-writer",
+    "name": "Thread Writer",
+    "line": "Turns one idea into a thread on X or Threads that keeps people reading to the last post.",
+    "files": 6
+   },
+   {
+    "id": "text-post-and-microblog",
+    "name": "Text Posts",
+    "line": "Writes standalone text posts for LinkedIn, X, Threads and Facebook, and fixes ones that flopped.",
+    "files": 6
+   },
+   {
+    "id": "hook-writer",
+    "name": "Hook Writer",
+    "line": "Writes the first line or first three seconds that make people stop, without promising what the post cannot deliver.",
+    "files": 6
+   },
+   {
+    "id": "reply-and-comment-writer",
+    "name": "Reply and Comment Writer",
+    "line": "Writes replies, comments and DM answers that start real conversations.",
+    "files": 6
+   },
+   {
+    "id": "trend-jacking",
+    "name": "Trend Jacking",
+    "line": "Spots trends, sounds and memes that fit your brand and rides them without looking desperate.",
+    "files": 6
+   },
+   {
+    "id": "scheduling-and-queue",
+    "name": "Scheduling and Queue",
+    "line": "Schedules or publishes finished posts to your accounts through WoopSocial (needs a WoopSocial account).",
+    "files": 7
+   }
+  ],
+  "rank": 14,
+  "group": "platform"
+ },
+ {
+  "id": "threads",
+  "title": "Threads Growth",
+  "tagline": "Conversation-first growth",
+  "blurb": "Grow on Meta's Threads: the recommendation-driven growth system, conversation-first posts, hooks, and the reply flywheel.",
+  "order": [
+   "brand-profile",
+   "voice-builder",
+   "threads-growth",
+   "threads-post",
+   "hook-writer",
+   "text-post-and-microblog",
+   "reply-and-comment-writer",
+   "scheduling-and-queue"
+  ],
+  "skills": [
+   {
+    "id": "brand-profile",
+    "name": "Brand Profile",
+    "line": "Sets up your brand profile once: who you are, who you serve, how you sound. Every other skill reads it.",
+    "files": 7
+   },
+   {
+    "id": "voice-builder",
+    "name": "Voice Builder",
+    "line": "Studies your real posts and writes a voice guide, so the AI writes like you instead of like a chatbot.",
+    "files": 7
+   },
+   {
+    "id": "threads-growth",
+    "name": "Threads Growth",
+    "line": "Grows a Threads account the way Threads works: conversation first.",
+    "files": 6
+   },
+   {
+    "id": "threads-post",
+    "name": "Threads Post",
+    "line": "Writes Threads posts that invite replies, and publishes them.",
+    "files": 7
+   },
+   {
+    "id": "hook-writer",
+    "name": "Hook Writer",
+    "line": "Writes the first line or first three seconds that make people stop, without promising what the post cannot deliver.",
+    "files": 6
+   },
+   {
+    "id": "text-post-and-microblog",
+    "name": "Text Posts",
+    "line": "Writes standalone text posts for LinkedIn, X, Threads and Facebook, and fixes ones that flopped.",
+    "files": 6
+   },
+   {
+    "id": "reply-and-comment-writer",
+    "name": "Reply and Comment Writer",
+    "line": "Writes replies, comments and DM answers that start real conversations.",
+    "files": 6
+   },
+   {
+    "id": "scheduling-and-queue",
+    "name": "Scheduling and Queue",
+    "line": "Schedules or publishes finished posts to your accounts through WoopSocial (needs a WoopSocial account).",
+    "files": 7
+   }
+  ],
+  "rank": 15,
+  "group": "platform"
+ },
+ {
+  "id": "facebook",
+  "title": "Facebook Growth",
+  "tagline": "Pages, Groups, and Reels that still work",
+  "blurb": "Facebook that still performs in 2026: Page strategy, Groups as the organic stronghold, short-form video, captions, and community management.",
+  "order": [
+   "brand-profile",
+   "voice-builder",
+   "facebook-strategy",
+   "facebook-groups",
+   "caption-writer",
+   "short-form-video-script",
+   "community-management",
+   "scheduling-and-queue"
+  ],
+  "skills": [
+   {
+    "id": "brand-profile",
+    "name": "Brand Profile",
+    "line": "Sets up your brand profile once: who you are, who you serve, how you sound. Every other skill reads it.",
+    "files": 7
+   },
+   {
+    "id": "voice-builder",
+    "name": "Voice Builder",
+    "line": "Studies your real posts and writes a voice guide, so the AI writes like you instead of like a chatbot.",
+    "files": 7
+   },
+   {
+    "id": "facebook-strategy",
+    "name": "Facebook Strategy",
+    "line": "A current Facebook plan built on Reels and Groups, now that Page posts barely reach anyone.",
+    "files": 6
+   },
+   {
+    "id": "facebook-groups",
+    "name": "Facebook Groups",
+    "line": "Starts, grows and runs a Facebook Group, and turns members into leads.",
+    "files": 6
+   },
+   {
+    "id": "caption-writer",
+    "name": "Caption Writer",
+    "line": "Writes captions for Instagram, LinkedIn, TikTok, YouTube and more, in your voice and each platform’s style.",
+    "files": 7
+   },
+   {
+    "id": "short-form-video-script",
+    "name": "Short-Form Video Script",
+    "line": "Scripts Reels, TikToks and Shorts for watch-through: hook, pacing, ending and on-screen text.",
+    "files": 6
+   },
+   {
+    "id": "community-management",
+    "name": "Community Management",
+    "line": "Turns followers into a community whose members talk to each other, not just to you.",
+    "files": 6
+   },
+   {
+    "id": "scheduling-and-queue",
+    "name": "Scheduling and Queue",
+    "line": "Schedules or publishes finished posts to your accounts through WoopSocial (needs a WoopSocial account).",
+    "files": 7
+   }
+  ],
+  "rank": 16,
+  "group": "platform"
+ },
+ {
+  "id": "pinterest",
+  "title": "Pinterest Growth",
+  "tagline": "Search-driven traffic that compounds",
+  "blurb": "Pinterest as a search engine: growth strategy, keyword SEO, fresh-pin design, the visuals to render them, and the link-in-bio traffic path.",
+  "order": [
+   "brand-profile",
+   "voice-builder",
+   "pinterest-growth",
+   "pinterest-seo",
+   "pinterest-pin-design",
+   "image-prompt",
+   "ideogram",
+   "link-in-bio-and-traffic",
+   "scheduling-and-queue"
+  ],
+  "skills": [
+   {
+    "id": "brand-profile",
+    "name": "Brand Profile",
+    "line": "Sets up your brand profile once: who you are, who you serve, how you sound. Every other skill reads it.",
+    "files": 7
+   },
+   {
+    "id": "voice-builder",
+    "name": "Voice Builder",
+    "line": "Studies your real posts and writes a voice guide, so the AI writes like you instead of like a chatbot.",
+    "files": 7
+   },
+   {
+    "id": "pinterest-growth",
+    "name": "Pinterest Growth",
+    "line": "Uses Pinterest as a search engine: boards, pin rhythm and traffic to your site.",
+    "files": 6
+   },
+   {
+    "id": "pinterest-seo",
+    "name": "Pinterest SEO",
+    "line": "Finds the keywords Pinterest users search and writes pin titles, descriptions and boards for them.",
+    "files": 6
+   },
+   {
+    "id": "pinterest-pin-design",
+    "name": "Pinterest Pin Design",
+    "line": "Designs pins and fresh pin variations that get saved and clicked.",
+    "files": 6
+   },
+   {
+    "id": "image-prompt",
+    "name": "Image Prompt",
+    "line": "Turns “I need an image for this post” into a clear brief and picks the right image tool.",
+    "files": 6
+   },
+   {
+    "id": "ideogram",
+    "name": "Ideogram",
+    "line": "Writes Ideogram prompts for images with clean text and layout.",
+    "files": 8
+   },
+   {
+    "id": "link-in-bio-and-traffic",
+    "name": "Link in Bio and Traffic",
+    "line": "Turns followers into clicks, email subscribers and sales through your link in bio.",
+    "files": 6
+   },
+   {
+    "id": "scheduling-and-queue",
+    "name": "Scheduling and Queue",
+    "line": "Schedules or publishes finished posts to your accounts through WoopSocial (needs a WoopSocial account).",
+    "files": 7
+   }
+  ],
+  "rank": 17,
+  "group": "platform"
+ },
+ {
+  "id": "visual-design",
+  "title": "Visual & Design",
+  "tagline": "On-brand visuals at scale",
+  "blurb": "A reusable brand template system plus the AI image tools to fill it: quote cards, infographics, thumbnails, and design-grade generation.",
+  "order": [
+   "brand-profile",
+   "design-and-templates",
+   "image-prompt",
+   "nano-banana",
+   "ideogram",
+   "canva",
+   "quote-cards-and-text-graphics",
+   "infographic-and-data-viz",
+   "thumbnail-design",
+   "scheduling-and-queue"
+  ],
+  "skills": [
+   {
+    "id": "brand-profile",
+    "name": "Brand Profile",
+    "line": "Sets up your brand profile once: who you are, who you serve, how you sound. Every other skill reads it.",
+    "files": 7
+   },
+   {
+    "id": "design-and-templates",
+    "name": "Design and Templates",
+    "line": "Builds a small brand kit and templates so anyone can make on-brand graphics fast.",
+    "files": 6
+   },
+   {
+    "id": "image-prompt",
+    "name": "Image Prompt",
+    "line": "Turns “I need an image for this post” into a clear brief and picks the right image tool.",
+    "files": 6
+   },
+   {
+    "id": "nano-banana",
+    "name": "Nano Banana",
+    "line": "Writes prompts for Google’s Nano Banana to create or edit images for posts.",
+    "files": 7
+   },
+   {
+    "id": "ideogram",
+    "name": "Ideogram",
+    "line": "Writes Ideogram prompts for images with clean text and layout.",
+    "files": 8
+   },
+   {
+    "id": "canva",
+    "name": "Canva",
+    "line": "Makes on-brand graphics, carousels and thumbnails in Canva without the usual Canva look.",
+    "files": 7
+   },
+   {
+    "id": "quote-cards-and-text-graphics",
+    "name": "Quote Cards and Text Graphics",
+    "line": "Turns one line, quote or number into a designed text graphic.",
+    "files": 6
+   },
+   {
+    "id": "infographic-and-data-viz",
+    "name": "Infographics and Charts",
+    "line": "Turns real numbers into honest charts and infographics people can read at a glance.",
+    "files": 6
+   },
+   {
+    "id": "thumbnail-design",
+    "name": "Thumbnail Design",
+    "line": "Plans YouTube thumbnails that read on a phone and earn the click honestly.",
+    "files": 6
+   },
+   {
+    "id": "scheduling-and-queue",
+    "name": "Scheduling and Queue",
+    "line": "Schedules or publishes finished posts to your accounts through WoopSocial (needs a WoopSocial account).",
+    "files": 7
+   }
+  ],
+  "rank": 20,
+  "group": "make"
+ },
+ {
+  "id": "ai-voice-and-music",
+  "title": "AI Voice & Music",
+  "tagline": "Owned sound: voiceover, music, and stings",
+  "blurb": "Give your content a voice and a sound: AI voiceover and narration, plus owned brand music, themes, and stings — with the licensing caveats spelled out.",
+  "order": [
+   "brand-profile",
+   "voice-builder",
+   "ai-voiceover",
+   "suno",
+   "ai-music-and-sound",
+   "scheduling-and-queue"
+  ],
+  "skills": [
+   {
+    "id": "brand-profile",
+    "name": "Brand Profile",
+    "line": "Sets up your brand profile once: who you are, who you serve, how you sound. Every other skill reads it.",
+    "files": 7
+   },
+   {
+    "id": "voice-builder",
+    "name": "Voice Builder",
+    "line": "Studies your real posts and writes a voice guide, so the AI writes like you instead of like a chatbot.",
+    "files": 7
+   },
+   {
+    "id": "ai-voiceover",
+    "name": "AI Voiceover",
+    "line": "Picks a voice and makes AI narration or dubbing for your videos, mainly with ElevenLabs.",
+    "files": 7
+   },
+   {
+    "id": "suno",
+    "name": "Suno",
+    "line": "Makes songs, jingles and intros with Suno, with clear advice on who owns the music.",
+    "files": 7
+   },
+   {
+    "id": "ai-music-and-sound",
+    "name": "AI Music and Sound",
+    "line": "Finds or makes background music and sound effects that are safe to use in posts.",
+    "files": 8
+   },
+   {
+    "id": "scheduling-and-queue",
+    "name": "Scheduling and Queue",
+    "line": "Schedules or publishes finished posts to your accounts through WoopSocial (needs a WoopSocial account).",
+    "files": 7
+   }
+  ],
+  "rank": 21,
+  "group": "make"
+ },
+ {
+  "id": "growth-and-engagement",
+  "title": "Engagement & Community",
+  "tagline": "The daily system that compounds",
+  "blurb": "The daily engagement system, community building, collabs, creator partnerships, and selling in DMs without spam.",
+  "order": [
+   "brand-profile",
+   "voice-builder",
+   "engagement-routine",
+   "reply-and-comment-writer",
+   "community-management",
+   "collabs-and-cross-promotion",
+   "ugc-and-influencer",
+   "social-selling-and-dm",
+   "scheduling-and-queue"
+  ],
+  "skills": [
+   {
+    "id": "brand-profile",
+    "name": "Brand Profile",
+    "line": "Sets up your brand profile once: who you are, who you serve, how you sound. Every other skill reads it.",
+    "files": 7
+   },
+   {
+    "id": "voice-builder",
+    "name": "Voice Builder",
+    "line": "Studies your real posts and writes a voice guide, so the AI writes like you instead of like a chatbot.",
+    "files": 7
+   },
+   {
+    "id": "engagement-routine",
+    "name": "Engagement Routine",
+    "line": "A daily and weekly routine for comments and DMs that you can actually keep up.",
+    "files": 6
+   },
+   {
+    "id": "reply-and-comment-writer",
+    "name": "Reply and Comment Writer",
+    "line": "Writes replies, comments and DM answers that start real conversations.",
+    "files": 6
+   },
+   {
+    "id": "community-management",
+    "name": "Community Management",
+    "line": "Turns followers into a community whose members talk to each other, not just to you.",
+    "files": 6
+   },
+   {
+    "id": "collabs-and-cross-promotion",
+    "name": "Collabs and Cross Promotion",
+    "line": "Sets up collabs and shout-out swaps with other creators to share audiences.",
+    "files": 6
+   },
+   {
+    "id": "ugc-and-influencer",
+    "name": "UGC and Influencers",
+    "line": "Runs paid or gifted creator partnerships: briefs, usage rights and proper disclosure.",
+    "files": 6
+   },
+   {
+    "id": "social-selling-and-dm",
+    "name": "Selling in DMs",
+    "line": "Sells through DMs and comment-to-DM funnels without spamming anyone.",
+    "files": 6
+   },
+   {
+    "id": "scheduling-and-queue",
+    "name": "Scheduling and Queue",
+    "line": "Schedules or publishes finished posts to your accounts through WoopSocial (needs a WoopSocial account).",
+    "files": 7
+   }
+  ],
+  "rank": 30,
+  "group": "run"
+ },
+ {
+  "id": "analytics-and-optimization",
+  "title": "Analytics & Optimization",
+  "tagline": "Numbers that matter, none that don't",
+  "blurb": "Honest measurement: goals that aren't vanity metrics, reporting, content audits, testing, and learning from what worked.",
+  "order": [
+   "brand-profile",
+   "goals-and-kpis",
+   "analytics-and-reporting",
+   "content-audit",
+   "experimentation-and-ab-testing",
+   "viral-reverse-engineering",
+   "competitor-analysis",
+   "content-recycling",
+   "scheduling-and-queue"
+  ],
+  "skills": [
+   {
+    "id": "brand-profile",
+    "name": "Brand Profile",
+    "line": "Sets up your brand profile once: who you are, who you serve, how you sound. Every other skill reads it.",
+    "files": 7
+   },
+   {
+    "id": "goals-and-kpis",
+    "name": "Goals and KPIs",
+    "line": "Sets goals and numbers worth tracking, instead of vanity metrics.",
+    "files": 6
+   },
+   {
+    "id": "analytics-and-reporting",
+    "name": "Analytics and Reporting",
+    "line": "Reads your platform stats honestly and turns them into what to do next.",
+    "files": 6
+   },
+   {
+    "id": "content-audit",
+    "name": "Content Audit",
+    "line": "Audits your account: what is working, what is not, and what to clean up.",
+    "files": 6
+   },
+   {
+    "id": "experimentation-and-ab-testing",
+    "name": "Experiments and A/B tests",
+    "line": "Tests one change at a time (hook, time, thumbnail) and tells you what really worked.",
+    "files": 6
+   },
+   {
+    "id": "viral-reverse-engineering",
+    "name": "Viral Reverse Engineering",
+    "line": "Breaks down why a post went viral and how to use the same idea on yours.",
+    "files": 7
+   },
+   {
+    "id": "competitor-analysis",
+    "name": "Competitor Analysis",
+    "line": "Studies what competitors post and finds the gap you can own.",
+    "files": 6
+   },
+   {
+    "id": "content-recycling",
+    "name": "Content Recycling",
+    "line": "Brings your best old posts back, updated, so good work keeps paying off.",
+    "files": 6
+   },
+   {
+    "id": "scheduling-and-queue",
+    "name": "Scheduling and Queue",
+    "line": "Schedules or publishes finished posts to your accounts through WoopSocial (needs a WoopSocial account).",
+    "files": 7
+   }
+  ],
+  "rank": 31,
+  "group": "run"
+ },
+ {
+  "id": "agency-starter",
+  "title": "Agency & Client Management",
+  "tagline": "Run social for clients like a machine",
+  "blurb": "Run social for clients: strategy, audience research, batch planning, cross-platform repurposing, validation, and reporting.",
+  "order": [
+   "brand-profile",
+   "voice-builder",
+   "audience-research",
+   "social-strategy",
+   "content-calendar",
+   "batch-content-plan",
+   "cross-platform-repurposing",
+   "platform-specs-and-validation",
+   "analytics-and-reporting",
+   "scheduling-and-queue"
+  ],
+  "skills": [
+   {
+    "id": "brand-profile",
+    "name": "Brand Profile",
+    "line": "Sets up your brand profile once: who you are, who you serve, how you sound. Every other skill reads it.",
+    "files": 7
+   },
+   {
+    "id": "voice-builder",
+    "name": "Voice Builder",
+    "line": "Studies your real posts and writes a voice guide, so the AI writes like you instead of like a chatbot.",
+    "files": 7
+   },
+   {
+    "id": "audience-research",
+    "name": "Audience Research",
+    "line": "Builds a clear picture of the people you post for: what they want, what they ask, what stops their scroll.",
+    "files": 6
+   },
+   {
+    "id": "social-strategy",
+    "name": "Social Strategy",
+    "line": "Sets the big plan: which platforms to focus on, what to aim for, and how often to post.",
+    "files": 6
+   },
+   {
+    "id": "content-calendar",
+    "name": "Content Calendar",
+    "line": "Turns your themes into a weekly posting rhythm: what goes out on which day and which platform.",
+    "files": 6
+   },
+   {
+    "id": "batch-content-plan",
+    "name": "Batch Content Plan",
+    "line": "Plans a full week or month of posts in one sitting, balanced and ready to schedule.",
+    "files": 6
+   },
+   {
+    "id": "cross-platform-repurposing",
+    "name": "Cross-Platform Repurposing",
+    "line": "Turns one piece of content into posts made for each platform, never copy-pasted.",
+    "files": 6
+   },
+   {
+    "id": "platform-specs-and-validation",
+    "name": "Platform Specs and Validation",
+    "line": "Checks sizes, lengths and rules for every platform before a post goes out.",
+    "files": 7
+   },
+   {
+    "id": "analytics-and-reporting",
+    "name": "Analytics and Reporting",
+    "line": "Reads your platform stats honestly and turns them into what to do next.",
+    "files": 6
+   },
+   {
+    "id": "scheduling-and-queue",
+    "name": "Scheduling and Queue",
+    "line": "Schedules or publishes finished posts to your accounts through WoopSocial (needs a WoopSocial account).",
+    "files": 7
+   }
+  ],
+  "rank": 32,
+  "group": "run"
+ }
+]

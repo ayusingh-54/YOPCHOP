@@ -1,0 +1,178 @@
+{
+ "packs": {
+  "starter": {
+   "rank": 1,
+   "group": "start"
+  },
+  "writing-essentials": {
+   "rank": 2,
+   "group": "make"
+  },
+  "content-calendar-and-planning": {
+   "rank": 3,
+   "group": "run"
+  },
+  "video-creation": {
+   "rank": 4,
+   "group": "make"
+  },
+  "instagram-and-reels": {
+   "rank": 10,
+   "group": "platform"
+  },
+  "tiktok": {
+   "rank": 11,
+   "group": "platform"
+  },
+  "youtube": {
+   "rank": 12,
+   "group": "platform"
+  },
+  "linkedin": {
+   "rank": 13,
+   "group": "platform"
+  },
+  "x-twitter": {
+   "rank": 14,
+   "group": "platform"
+  },
+  "threads": {
+   "rank": 15,
+   "group": "platform"
+  },
+  "facebook": {
+   "rank": 16,
+   "group": "platform"
+  },
+  "pinterest": {
+   "rank": 17,
+   "group": "platform"
+  },
+  "visual-design": {
+   "rank": 20,
+   "group": "make"
+  },
+  "ai-voice-and-music": {
+   "rank": 21,
+   "group": "make"
+  },
+  "growth-and-engagement": {
+   "rank": 30,
+   "group": "run"
+  },
+  "analytics-and-optimization": {
+   "rank": 31,
+   "group": "run"
+  },
+  "agency-starter": {
+   "rank": 32,
+   "group": "run"
+  }
+ },
+ "names": {
+  "tiktok-growth": "TikTok Growth",
+  "tiktok-script": "TikTok Script",
+  "tiktok-video-publishing": "TikTok Video Publishing",
+  "tiktok-photo-mode": "TikTok Photo Mode",
+  "youtube-long-form": "YouTube Long-Form",
+  "youtube-shorts": "YouTube Shorts",
+  "youtube-publishing-and-metadata": "YouTube Titles and Metadata",
+  "linkedin-growth": "LinkedIn Growth",
+  "linkedin-post-writer": "LinkedIn Post Writer",
+  "linkedin-company-pages": "LinkedIn Company Pages",
+  "short-form-video-script": "Short-Form Video Script",
+  "talking-head-and-piece-to-camera": "Talking to Camera",
+  "cross-platform-repurposing": "Cross-Platform Repurposing",
+  "link-in-bio-and-traffic": "Link in Bio and Traffic",
+  "idea-generation-and-ideation": "Idea Generation",
+  "text-post-and-microblog": "Text Posts",
+  "ai-music-and-sound": "AI Music and Sound",
+  "quote-cards-and-text-graphics": "Quote Cards and Text Graphics",
+  "infographic-and-data-viz": "Infographics and Charts",
+  "social-selling-and-dm": "Selling in DMs",
+  "ugc-and-influencer": "UGC and Influencers",
+  "x-growth": "X Growth",
+  "instagram-seo": "Instagram SEO",
+  "pinterest-seo": "Pinterest SEO",
+  "veo-3": "Veo 3"
+ },
+ "lines": {
+  "brand-profile": "Sets up your brand profile once: who you are, who you serve, how you sound. Every other skill reads it.",
+  "voice-builder": "Studies your real posts and writes a voice guide, so the AI writes like you instead of like a chatbot.",
+  "audience-research": "Builds a clear picture of the people you post for: what they want, what they ask, what stops their scroll.",
+  "content-pillars": "Picks the 3 to 5 themes you keep coming back to, so you always know what to post about.",
+  "content-calendar": "Turns your themes into a weekly posting rhythm: what goes out on which day and which platform.",
+  "hook-writer": "Writes the first line or first three seconds that make people stop, without promising what the post cannot deliver.",
+  "caption-writer": "Writes captions for Instagram, LinkedIn, TikTok, YouTube and more, in your voice and each platform’s style.",
+  "scheduling-and-queue": "Schedules or publishes finished posts to your accounts through WoopSocial (needs a WoopSocial account).",
+  "writing-style-and-tone": "Edits drafts so they read as written by a person: rhythm, specifics, and the right tone.",
+  "text-post-and-microblog": "Writes standalone text posts for LinkedIn, X, Threads and Facebook, and fixes ones that flopped.",
+  "thread-writer": "Turns one idea into a thread on X or Threads that keeps people reading to the last post.",
+  "carousel-writer": "Writes swipeable carousels for Instagram, LinkedIn and TikTok, slide by slide.",
+  "storytelling-and-narrative": "Gives posts a story shape (tension, change, payoff) so they stick and get shared.",
+  "batch-content-plan": "Plans a full week or month of posts in one sitting, balanced and ready to schedule.",
+  "idea-generation-and-ideation": "Builds an idea bank so you never stare at an empty calendar again.",
+  "seasonal-and-moment-marketing": "Maps the festivals, seasons and moments that fit your brand and plans for them early.",
+  "campaign-and-launch-planning": "Plans a launch or campaign week by week, channel by channel.",
+  "short-form-video-script": "Scripts Reels, TikToks and Shorts for watch-through: hook, pacing, ending and on-screen text.",
+  "scripting-and-storyboarding": "Turns a video idea into a shoot plan: script, storyboard, shot list and paper edit.",
+  "talking-head-and-piece-to-camera": "Coaches you on camera: framing, delivery, teleprompter use, and looking like yourself.",
+  "ai-video": "Picks the right AI video tool for the job and writes the brief for B-roll, avatars or clips.",
+  "veo-3": "Writes prompts for Google Veo to generate or animate short clips for posts.",
+  "runway": "Writes Runway prompts for exact camera moves, the same character across shots, and restyled footage.",
+  "captions-and-clipping": "Cuts long videos into Shorts and adds sound-off captions, with Opus Clip, CapCut or Submagic.",
+  "thumbnail-design": "Plans YouTube thumbnails that read on a phone and earn the click honestly.",
+  "instagram-growth": "Finds where your Instagram growth is stuck (reach, follows, saves or shares) and fixes it.",
+  "instagram-seo": "Makes your posts and profile show up in Instagram search with the right keywords.",
+  "reels-script": "Writes Instagram Reels scripts built around a 3-second hook, watch-through and shares.",
+  "instagram-reels-publishing": "Publishes a finished Reel correctly: cover, caption, settings and timing.",
+  "story-writer": "Writes Instagram and Facebook Story sequences with polls, quizzes, questions and links.",
+  "hashtag-strategy": "Chooses a small set of useful hashtags and keywords instead of thirty random ones.",
+  "tiktok-growth": "Finds where your TikTok growth is stuck and fixes it, post by post.",
+  "tiktok-script": "Writes TikTok scripts with a one-second hook, built for watch time and rewatches.",
+  "tiktok-video-publishing": "Sets up a TikTok upload properly: caption, cover, privacy, duet and stitch, disclosure.",
+  "tiktok-photo-mode": "Builds swipeable TikTok photo carousels and publishes them.",
+  "trend-jacking": "Spots trends, sounds and memes that fit your brand and rides them without looking desperate.",
+  "youtube-long-form": "Plans and scripts long YouTube videos for click-through and retention.",
+  "youtube-shorts": "Plans and scripts YouTube Shorts, and explains why a Short flopped.",
+  "youtube-publishing-and-metadata": "Writes YouTube titles, descriptions, tags and settings that help people find the video.",
+  "linkedin-growth": "A playbook for growing a personal LinkedIn profile: comments, newsletters, video and connections.",
+  "linkedin-post-writer": "Writes LinkedIn posts with a strong first line, built for dwell time and early comments.",
+  "linkedin-company-pages": "Grows a company page on LinkedIn, including getting employees to share.",
+  "reply-and-comment-writer": "Writes replies, comments and DM answers that start real conversations.",
+  "x-growth": "A playbook for growing on X: replies, quote posts, long posts and whether Premium is worth it.",
+  "threads-growth": "Grows a Threads account the way Threads works: conversation first.",
+  "threads-post": "Writes Threads posts that invite replies, and publishes them.",
+  "facebook-strategy": "A current Facebook plan built on Reels and Groups, now that Page posts barely reach anyone.",
+  "facebook-groups": "Starts, grows and runs a Facebook Group, and turns members into leads.",
+  "community-management": "Turns followers into a community whose members talk to each other, not just to you.",
+  "pinterest-growth": "Uses Pinterest as a search engine: boards, pin rhythm and traffic to your site.",
+  "pinterest-seo": "Finds the keywords Pinterest users search and writes pin titles, descriptions and boards for them.",
+  "pinterest-pin-design": "Designs pins and fresh pin variations that get saved and clicked.",
+  "image-prompt": "Turns “I need an image for this post” into a clear brief and picks the right image tool.",
+  "ideogram": "Writes Ideogram prompts for images with clean text and layout.",
+  "link-in-bio-and-traffic": "Turns followers into clicks, email subscribers and sales through your link in bio.",
+  "design-and-templates": "Builds a small brand kit and templates so anyone can make on-brand graphics fast.",
+  "nano-banana": "Writes prompts for Google’s Nano Banana to create or edit images for posts.",
+  "canva": "Makes on-brand graphics, carousels and thumbnails in Canva without the usual Canva look.",
+  "quote-cards-and-text-graphics": "Turns one line, quote or number into a designed text graphic.",
+  "infographic-and-data-viz": "Turns real numbers into honest charts and infographics people can read at a glance.",
+  "ai-voiceover": "Picks a voice and makes AI narration or dubbing for your videos, mainly with ElevenLabs.",
+  "suno": "Makes songs, jingles and intros with Suno, with clear advice on who owns the music.",
+  "ai-music-and-sound": "Finds or makes background music and sound effects that are safe to use in posts.",
+  "engagement-routine": "A daily and weekly routine for comments and DMs that you can actually keep up.",
+  "collabs-and-cross-promotion": "Sets up collabs and shout-out swaps with other creators to share audiences.",
+  "ugc-and-influencer": "Runs paid or gifted creator partnerships: briefs, usage rights and proper disclosure.",
+  "social-selling-and-dm": "Sells through DMs and comment-to-DM funnels without spamming anyone.",
+  "goals-and-kpis": "Sets goals and numbers worth tracking, instead of vanity metrics.",
+  "analytics-and-reporting": "Reads your platform stats honestly and turns them into what to do next.",
+  "content-audit": "Audits your account: what is working, what is not, and what to clean up.",
+  "experimentation-and-ab-testing": "Tests one change at a time (hook, time, thumbnail) and tells you what really worked.",
+  "viral-reverse-engineering": "Breaks down why a post went viral and how to use the same idea on yours.",
+  "competitor-analysis": "Studies what competitors post and finds the gap you can own.",
+  "content-recycling": "Brings your best old posts back, updated, so good work keeps paying off.",
+  "social-strategy": "Sets the big plan: which platforms to focus on, what to aim for, and how often to post.",
+  "cross-platform-repurposing": "Turns one piece of content into posts made for each platform, never copy-pasted.",
+  "platform-specs-and-validation": "Checks sizes, lengths and rules for every platform before a post goes out."
+ }
+}
