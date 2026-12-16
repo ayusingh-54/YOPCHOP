@@ -11,7 +11,10 @@ export async function POST() {
   try { await mail.test(to); return Response.json({ ok: true, to: to.replace(/^(.{2})[^@]*/, '$1•••') }); }
   catch (e) {
     console.error('[mail test]', e);
-    const why = e instanceof Error ? e.message.split('\n')[0].slice(0, 200) : 'unknown error';
-    return Response.json({ error: `The mail server refused it: ${why}. Check the Gmail app password.` }, { status: 502 });
+    const why = e instanceof Error ? e.message : String(e);
+    const error = /535|BadCredentials|Invalid login/i.test(why)
+      ? 'Gmail refused the password. SMTP_PASS must be a 16-letter app password from myaccount.google.com/apppasswords (2-Step Verification must be on), not your normal Gmail password.'
+      : `The mail server refused it: ${why.split('\n')[0].slice(0, 160)}`;
+    return Response.json({ error }, { status: 502 });
   }
 }

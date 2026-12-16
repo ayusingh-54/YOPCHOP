@@ -11,7 +11,9 @@ import { PRIVATE } from './db';
  * Sends email through the SMTP server in .env.local. Until that is set, each email is saved as an HTML file in
  * private/outbox so the whole order flow can be tried without sending anything.
  */
-export const mailReady = () => Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
+/** Gmail shows app passwords as four groups of four letters; the spaces are not part of the password. */
+const smtpPass = () => (process.env.SMTP_PASS ?? '').replace(/\s+/g, '');
+export const mailReady = () => Boolean(process.env.SMTP_HOST?.trim() && process.env.SMTP_USER?.trim() && smtpPass());
 let transport: Transporter | null = null;
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
@@ -25,7 +27,7 @@ async function send(to: string, subject: string, html: string, text: string, rep
     return { saved: file };
   }
   const port = Number(process.env.SMTP_PORT || 465);
-  transport ??= nodemailer.createTransport({ host: process.env.SMTP_HOST, port, secure: port === 465, auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } });
+  transport ??= nodemailer.createTransport({ host: process.env.SMTP_HOST!.trim(), port, secure: port === 465, auth: { user: process.env.SMTP_USER!.trim(), pass: smtpPass() } });
   await transport.sendMail({ from: process.env.MAIL_FROM || process.env.SMTP_USER, to, subject, html, text, replyTo });
   return { sent: true };
 }
