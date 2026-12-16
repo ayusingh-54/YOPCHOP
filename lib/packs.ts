@@ -2,7 +2,7 @@ import data from '@/data/packs.json';
 
 export type Skill = { id: string; name: string; line: string; files: number };
 export type Group = 'start' | 'make' | 'run' | 'platform';
-export type Pack = { id: string; title: string; tagline: string; blurb: string; order: string[]; skills: Skill[]; rank: number; group: Group };
+export type Pack = { id: string; title: string; tagline: string; blurb: string; order: string[]; skills: Skill[]; rank: number; group: Group; own?: boolean };
 
 export const PACKS = data as Pack[];
 export const packById = (id: string) => PACKS.find((p) => p.id === id) ?? null;

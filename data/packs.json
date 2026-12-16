@@ -314,6 +314,40 @@
   "group": "make"
  },
  {
+  "id": "3d-explainer-shorts",
+  "title": "3D Explainer Shorts",
+  "tagline": "Faceless how-it-works videos, start to finish",
+  "blurb": "A complete system for 30-second, faceless 3D explainer shorts: one everyday question, one hidden mechanism shown in clean 3D, one calm narrator. It finds the idea, writes a single prompt that makes the whole video in one AI generation (pictures, narration, labels and sound), drafts cheaply, upscales only the winner and gets it posted.",
+  "own": true,
+  "order": [
+   "explainer-ideas",
+   "explainer-video-prompt",
+   "explainer-render-and-post"
+  ],
+  "skills": [
+   {
+    "id": "explainer-ideas",
+    "name": "Explainer Ideas",
+    "line": "Pitches five everyday “how does that work?” ideas, each with a hook, the hidden answer and the shot that sells it.",
+    "files": 5
+   },
+   {
+    "id": "explainer-video-prompt",
+    "name": "Explainer Video Prompt",
+    "line": "Writes the one prompt that makes the whole 30-second video: six shots, narrator, labels and sound. Fixes bad drafts.",
+    "files": 6
+   },
+   {
+    "id": "explainer-render-and-post",
+    "name": "Render and Post",
+    "line": "Draft cheap, upscale only the winner, then the caption, hashtags and AI label for posting.",
+    "files": 4
+   }
+  ],
+  "rank": 5,
+  "group": "make"
+ },
+ {
   "id": "instagram-and-reels",
   "title": "Instagram & Reels Growth",
   "tagline": "Own the grid, win the watch-through",

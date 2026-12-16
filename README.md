@@ -31,6 +31,10 @@ Pack IDs: starter, writing-essentials, content-calendar-and-planning, video-crea
 
 Commit and push the video; Vercel redeploys and the pack shows it.
 
+## Our own packs
+
+Packs we write ourselves (now: 3D Explainer Shorts) live as plain folders in `private/own/<pack-id>/`: README.txt, LICENSE.txt (the Yapchop Pack Licence), CREDITS.txt, any extra .txt files, and `skills/<skill>/SKILL.md` with references. `npm run packs` zips them into the same shape as the open-source packs, then `npm run packs:upload` sends them to Blob. The folders stay out of git because the repository is public and these are what buyers pay for: keep a backup. Per-pack page extras (tools pill, install hint, reference links) are in `data/extras.json`.
+
 ## Pack photos and videos
 
 Each pack has a profile photo and a profile video in `public/media/<pack-id>.jpg` and `.mp4`: short, silent 640px loops. They are stock clips from Mixkit under the Mixkit Stock Video Free License, which allows commercial use; `data/media.json` records where each came from. To swap one, replace both files (keep them small) and push. These are illustrations; real examples of what a pack makes go in `public/samples/` (above).

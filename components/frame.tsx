@@ -57,6 +57,14 @@ const SAMPLES: Record<string, ReactNode> = {
       <div className="reel-bar"><i style={{ width: '18%' }} /></div>
     </div>
   ),
+  '3d-explainer-shorts': (
+    <div className="s-reel s-dark xr">
+      <div className="xr-glass"><i className="xr-coil" /><i className="xr-ring" /></div>
+      <p className="xr-label"><span>COIL</span></p>
+      <div className="reel-script"><small>SHOT 2 · 0:04–0:09</small><p>“Under the glass sits a flat coil of copper wire.”</p></div>
+      <div className="reel-bar"><i style={{ width: '30%' }} /></div>
+    </div>
+  ),
   'instagram-and-reels': (
     <div className="s-reel">
       <div className="reel-face warm" />

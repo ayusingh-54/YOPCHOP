@@ -39,7 +39,7 @@ function layout(title: string, body: string, button?: { href: string; label: str
 <h1 style="margin:0 0 14px;font-size:22px;line-height:1.25">${title}</h1>
 <div style="font-size:15px;line-height:1.6;color:#2c3050">${body}</div>
 ${button ? `<p style="margin:24px 0 8px"><a href="${esc(button.href)}" style="display:inline-block;background:#ffb627;color:#15182b;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:999px;border:2px solid #15182b">${esc(button.label)}</a></p>` : ''}
-</td></tr><tr><td style="padding:18px 28px 26px;font-size:12px;line-height:1.5;color:#7c819c">The skills come from the open-source Social Media Skills project by Frank Heijdenrijk (MIT licence). <a href="${siteUrl()}" style="color:#7c819c">${esc(siteUrl().replace(/^https?:\/\//, ''))}</a></td></tr></table>
+</td></tr><tr><td style="padding:18px 28px 26px;font-size:12px;line-height:1.5;color:#7c819c">Most packs come from the open-source Social Media Skills project by Frank Heijdenrijk (MIT licence); packs written by Yapchop carry their own licence in the ZIP. <a href="${siteUrl()}" style="color:#7c819c">${esc(siteUrl().replace(/^https?:\/\//, ''))}</a></td></tr></table>
 </td></tr></table></body></html>`;
 }
 const statusUrl = (o: Order) => `${siteUrl()}/order/${o.id}?k=${o.key}`;

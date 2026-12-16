@@ -67,6 +67,10 @@
   "agency-starter": {
    "rank": 32,
    "group": "run"
+  },
+  "3d-explainer-shorts": {
+   "rank": 5,
+   "group": "make"
   }
  },
  "names": {
@@ -94,7 +98,10 @@
   "x-growth": "X Growth",
   "instagram-seo": "Instagram SEO",
   "pinterest-seo": "Pinterest SEO",
-  "veo-3": "Veo 3"
+  "veo-3": "Veo 3",
+  "explainer-ideas": "Explainer Ideas",
+  "explainer-video-prompt": "Explainer Video Prompt",
+  "explainer-render-and-post": "Render and Post"
  },
  "lines": {
   "brand-profile": "Sets up your brand profile once: who you are, who you serve, how you sound. Every other skill reads it.",
@@ -173,6 +180,9 @@
   "content-recycling": "Brings your best old posts back, updated, so good work keeps paying off.",
   "social-strategy": "Sets the big plan: which platforms to focus on, what to aim for, and how often to post.",
   "cross-platform-repurposing": "Turns one piece of content into posts made for each platform, never copy-pasted.",
-  "platform-specs-and-validation": "Checks sizes, lengths and rules for every platform before a post goes out."
+  "platform-specs-and-validation": "Checks sizes, lengths and rules for every platform before a post goes out.",
+  "explainer-ideas": "Pitches five everyday “how does that work?” ideas, each with a hook, the hidden answer and the shot that sells it.",
+  "explainer-video-prompt": "Writes the one prompt that makes the whole 30-second video: six shots, narrator, labels and sound. Fixes bad drafts.",
+  "explainer-render-and-post": "Draft cheap, upscale only the winner, then the caption, hashtags and AI label for posting."
  }
 }

@@ -37,9 +37,11 @@ for (const file of readdirSync(src).filter((f) => f.endsWith('.zip')).sort()) {
     const sid = k.split('/').pop().replace(/\.zip$/, ''), inner = unzipSync(files[k]), md = Object.entries(inner).find(([n]) => n.endsWith('SKILL.md'));
     const f = md ? front(strFromU8(md[1])) : {}; return { id: sid, name: overrides.names?.[sid] ?? nameOf(sid), line: overrides.lines?.[sid] ?? line(f.desc ?? ''), files: Object.keys(inner).filter((n) => !n.endsWith('/')).length };
   }).sort((a, b) => (order.indexOf(a.id) + 1 || 99) - (order.indexOf(b.id) + 1 || 99));
+  // Our own packs bring their own LICENSE.txt and CREDITS.txt; only the open-source ones get the MIT notice.
+  const own = Boolean(files[`${id}/LICENSE.txt`]);
   const credits = `${title}\n\nThese skills come from the open-source Social Media Skills project by Frank Heijdenrijk,\nreleased under the MIT licence (see LICENSE.txt): https://github.com/social-media-skills/skills\nPacked and delivered by Yapchop.\n`;
-  writeFileSync(join(out, file), zipSync({ ...files, [`${id}/LICENSE.txt`]: strToU8(licence), [`${id}/CREDITS.txt`]: strToU8(credits) }, { level: 9 }));
-  packs.push({ id, title, tagline, blurb, order: order.length ? order : skills.map((s) => s.id), skills, ...(overrides.packs?.[id] ?? {}) });
+  writeFileSync(join(out, file), zipSync(own ? files : { ...files, [`${id}/LICENSE.txt`]: strToU8(licence), [`${id}/CREDITS.txt`]: strToU8(credits) }, { level: 9 }));
+  packs.push({ id, title, tagline, blurb, ...(own ? { own: true } : {}), order: order.length ? order : skills.map((s) => s.id), skills, ...(overrides.packs?.[id] ?? {}) });
 }
 packs.sort((a, b) => (a.rank ?? 50) - (b.rank ?? 50) || a.title.localeCompare(b.title));
 writeFileSync(join(root, 'data/packs.json'), `${JSON.stringify(packs, null, 1)}\n`);

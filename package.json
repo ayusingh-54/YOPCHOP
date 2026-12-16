@@ -10,7 +10,7 @@
     "build": "next build",
     "start": "next start --port 4320",
     "typecheck": "tsc --noEmit",
-    "packs": "node scripts/packs.mjs",
+    "packs": "node scripts/own-packs.mjs && node scripts/packs.mjs",
     "packs:upload": "node --env-file=.env.local scripts/upload-packs.mjs"
   },
   "dependencies": {

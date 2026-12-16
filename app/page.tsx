@@ -13,7 +13,7 @@ const FAQ: [string, string][] = [
   ['Do I need a paid AI plan?', 'For Claude, skills need code execution switched on in Settings, which works on any plan. In ChatGPT, Skills may need to be switched on for your workspace. The packs themselves are plain text and need nothing else.'],
   ['Can the skills post for me?', 'They plan and write. A few skills (scheduling, publishing) can post through WoopSocial, a separate service you would sign up to yourself. Everything else works without it.'],
   [`How fast do I get the ZIP?`, `We check every payment by hand and email the pack within ${CHECK_MINUTES} minutes, usually sooner. Between 11 pm and 8 am it can take until the morning.`],
-  ['Is this the same as the free open-source skills?', 'Yes, the skills come from the open-source Social Media Skills project (MIT licence), and you are free to get them from there yourself. What you pay for is the curated pack, the plain-language guide, the samples and delivery to your inbox.'],
+  ['Is this the same as the free open-source skills?', 'For most packs, yes: the skills come from the open-source Social Media Skills project (MIT licence), and you are free to get them from there yourself. What you pay for is the curated pack, the plain-language guide, the samples and delivery to your inbox. Packs marked “Written by Yapchop”, like 3D Explainer Shorts, are our own work and are only available here.'],
   ['What if the payment fails or I upload the wrong screenshot?', 'Nothing is lost. Track your order and we will tell you what we need, or write back to the email we send you.'],
 ];
 
