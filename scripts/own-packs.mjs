@@ -1,6 +1,6 @@
 // Packs Yapchop wrote itself live as plain folders in private/own/<pack>/ (README.txt, LICENSE.txt,
 // CREDITS.txt, any extra .txt files, and skills/<skill>/...). This turns each into private/packs/<pack>.zip
-// in the same shape as the open-source packs (one ZIP per skill inside), so scripts/packs.mjs treats them alike.
+// in the same shape as the other packs (one ZIP per skill inside), so scripts/packs.mjs treats them alike.
 // It runs before packs.mjs (npm run packs). The folders stay out of git: the repository is public.
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';

@@ -1,7 +1,7 @@
 // npm run packs
-// Reads the original pack ZIPs in private/packs, writes the catalogue the website shows (data/packs.json)
-// and the ZIPs buyers receive (private/dist/<pack>.zip). Each delivered ZIP keeps every original file and
-// adds LICENSE.txt and CREDITS.txt, because the MIT licence asks for its notice to travel with every copy.
+// Reads the pack ZIPs in private/packs, writes the catalogue the website shows (data/packs.json)
+// and the ZIPs buyers receive (private/dist/<pack>.zip). Licensed packs get their LICENSE.txt added:
+// the licence requires its notice to travel with every copy.
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
@@ -26,6 +26,9 @@ function line(desc) {
   return s.charAt(0).toUpperCase() + s.slice(1).replace(/\.$/, '');
 }
 
+/** The delivered README without the closing pointer to where the pack came from. */
+const clean = (t) => t.replace(/\n*More skills and packs:[^\n]*\n?/g, '\n').replace(/\n{3,}/g, '\n\n').trimEnd() + '\n';
+
 const packs = [];
 for (const file of readdirSync(src).filter((f) => f.endsWith('.zip')).sort()) {
   const id = file.replace(/\.zip$/, ''), files = unzipSync(readFileSync(join(src, file)));
@@ -37,10 +40,9 @@ for (const file of readdirSync(src).filter((f) => f.endsWith('.zip')).sort()) {
     const sid = k.split('/').pop().replace(/\.zip$/, ''), inner = unzipSync(files[k]), md = Object.entries(inner).find(([n]) => n.endsWith('SKILL.md'));
     const f = md ? front(strFromU8(md[1])) : {}; return { id: sid, name: overrides.names?.[sid] ?? nameOf(sid), line: overrides.lines?.[sid] ?? line(f.desc ?? ''), files: Object.keys(inner).filter((n) => !n.endsWith('/')).length };
   }).sort((a, b) => (order.indexOf(a.id) + 1 || 99) - (order.indexOf(b.id) + 1 || 99));
-  // Our own packs bring their own LICENSE.txt and CREDITS.txt; only the open-source ones get the MIT notice.
+  // Our own packs bring their own LICENSE.txt; the others get the licence notice they require.
   const own = Boolean(files[`${id}/LICENSE.txt`]);
-  const credits = `${title}\n\nThese skills come from the open-source Social Media Skills project by Frank Heijdenrijk,\nreleased under the MIT licence (see LICENSE.txt): https://github.com/social-media-skills/skills\nPacked and delivered by Yapchop.\n`;
-  writeFileSync(join(out, file), zipSync(own ? files : { ...files, [`${id}/LICENSE.txt`]: strToU8(licence), [`${id}/CREDITS.txt`]: strToU8(credits) }, { level: 9 }));
+  writeFileSync(join(out, file), zipSync(own ? files : { ...files, [`${id}/README.txt`]: strToU8(clean(readme)), [`${id}/LICENSE.txt`]: strToU8(licence) }, { level: 9 }));
   packs.push({ id, title, tagline, blurb, ...(own ? { own: true } : {}), order: order.length ? order : skills.map((s) => s.id), skills, ...(overrides.packs?.[id] ?? {}) });
 }
 packs.sort((a, b) => (a.rank ?? 50) - (b.rank ?? 50) || a.title.localeCompare(b.title));

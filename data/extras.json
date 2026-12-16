@@ -1,23 +1,77 @@
 {
  "3d-explainer-shorts": {
-  "tools": "Claude · Higgsfield · Seedance 2.5",
+  "tools": "Claude · ChatGPT · Gemini",
   "skillsNote": "Install them in this order. The first finds the idea, the second writes the one prompt that makes the whole video, the third gets it drafted, upscaled and posted. No brand profile needed.",
   "firstAsk": "Give me 5 explainer ideas.",
-  "extraFiles": ["ANY-CHATBOT-PROMPT.txt"],
-  "references": {
-   "title": "Reference reels",
-   "intro": "This pack teaches the format in these reels: one everyday question, one hidden mechanism in clean 3D, one calm narrator, 30 seconds. They belong to their creators, so we link to them instead of copying them.",
-   "items": [
-    { "label": "Watch the six reference reels", "by": "reels by @sparethoughtstudios and @speedy_devv, in a guide by @sanjii on Higgsfield", "url": "https://higgsfield.ai/@sanjii/blogs/how-to-make-a-faceless-3d-explainer-short-in-3-steps-every-prompt-included" }
-   ],
+  "extraFiles": [
+   "ANY-CHATBOT-PROMPT.txt"
+  ],
+  "storyboard": {
+   "title": "One prompt, six shots, 30 seconds. Example: why an induction hob never gets hot.",
    "beats": [
-    ["0–4s", "Hook", "The object, big and turning. One question."],
-    ["4–9s", "Open it up", "It turns to glass. The parts get names."],
-    ["9–14s", "Meet the force", "The invisible thing that does the work starts to glow."],
-    ["14–20s", "The moment", "The mechanism happens. The shot people replay."],
-    ["20–25s", "The proof", "Up close: the result you can see."],
-    ["25–30s", "The payoff", "Wide and calm. The question answered in one line."]
+    {
+     "time": "0–4s",
+     "name": "Hook",
+     "shot": "The hob, big and slowly turning.",
+     "line": "Your hob never gets hot. So what cooks the food?"
+    },
+    {
+     "time": "4–9s",
+     "name": "Open it up",
+     "shot": "The glass turns see-through. A copper coil underneath.",
+     "line": "Under the glass sits a flat coil of copper wire.",
+     "label": "COIL"
+    },
+    {
+     "time": "9–14s",
+     "name": "Meet the force",
+     "shot": "Blue rings pulse up through the glass.",
+     "line": "Electricity flips back and forth through it, making a changing magnetic field.",
+     "label": "MAGNETIC FIELD"
+    },
+    {
+     "time": "14–20s",
+     "name": "The moment",
+     "shot": "A pan lands. Its base glows from inside.",
+     "line": "That field makes electric currents swirl inside the iron pan, and the pan heats itself.",
+     "label": "IRON BASE"
+    },
+    {
+     "time": "20–25s",
+     "name": "The proof",
+     "shot": "Cross-section: hot pan, dark glass.",
+     "line": "The glass only warms up from the hot pan sitting on it.",
+     "label": "WARM, NOT HOT"
+    },
+    {
+     "time": "25–30s",
+     "name": "The payoff",
+     "shot": "Wide. The glow fades.",
+     "line": "So the hob doesn’t cook your food. The pan does."
+    }
    ]
+  }
+ },
+ "podcast-reels": {
+  "tools": "Claude · ChatGPT · Gemini",
+  "skillsNote": "Install them in this order. One job at a time: plan the cut, make the angles, then put the words on top. No brand profile needed.",
+  "firstAsk": "Find the Reel in this recording.",
+  "extraFiles": [
+   "ANY-CHATBOT-PROMPT.txt"
+  ],
+  "compare": {
+   "before": {
+    "src": "/showcase/podcast-before.mp4",
+    "poster": "/showcase/podcast-before.jpg",
+    "label": "Before",
+    "note": "One wide camera, raw."
+   },
+   "after": {
+    "src": "/showcase/podcast-after.mp4",
+    "poster": "/showcase/podcast-after.jpg",
+    "label": "After",
+    "note": "Six angles, key words, sound. Raw kept below."
+   }
   }
  }
 }

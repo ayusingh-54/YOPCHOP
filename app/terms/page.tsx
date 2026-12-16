@@ -14,8 +14,7 @@ export default function Terms() {
         <p className="lede">The short version: you pay {PRICE_TEXT} per pack by UPI, we check the payment by hand and email you a download link. If we can’t deliver, you get your money back.</p>
 
         <h2>What you’re buying</h2>
-        <p>A ZIP file of AI skills (text instructions and examples) for the pack you choose, plus our install guide. The skills come from the open-source Social Media Skills project by Frank Heijdenrijk and are licensed under the MIT licence, included in every ZIP. That licence lets you use, copy and change them, including for client work. The same skills are also available free from their public source; you’re paying for the curated pack, the guide, the samples and delivery.</p>
-        <p>Packs marked “Written by Yapchop” (currently 3D Explainer Shorts) are our own work and come with the Yapchop Pack Licence in the ZIP instead: you may use and change them and sell the videos you make with them, but you may not share, resell or publish the pack or its prompts.</p>
+        <p>A ZIP file of AI skills (text instructions and examples) for the pack you choose, plus our install guide. Each ZIP includes a LICENSE.txt with the terms for the skills inside. You can always use and change them, including for client work, and sell what you make with them. Some packs also forbid sharing or reselling the pack files themselves; their LICENSE.txt says so.</p>
 
         <h2>Payment and delivery</h2>
         <ul>

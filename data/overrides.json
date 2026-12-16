@@ -69,8 +69,14 @@
    "group": "run"
   },
   "3d-explainer-shorts": {
-   "rank": 5,
-   "group": "make"
+   "rank": 0,
+   "group": "make",
+   "featured": true
+  },
+  "podcast-reels": {
+   "rank": 0.5,
+   "group": "make",
+   "featured": true
   }
  },
  "names": {
@@ -101,7 +107,10 @@
   "veo-3": "Veo 3",
   "explainer-ideas": "Explainer Ideas",
   "explainer-video-prompt": "Explainer Video Prompt",
-  "explainer-render-and-post": "Render and Post"
+  "explainer-render-and-post": "Render and Post",
+  "podcast-reel-plan": "Reel Plan",
+  "podcast-reel-angles": "Camera Angles",
+  "podcast-reel-motion-text": "Motion Text"
  },
  "lines": {
   "brand-profile": "Sets up your brand profile once: who you are, who you serve, how you sound. Every other skill reads it.",
@@ -183,6 +192,9 @@
   "platform-specs-and-validation": "Checks sizes, lengths and rules for every platform before a post goes out.",
   "explainer-ideas": "Pitches five everyday “how does that work?” ideas, each with a hook, the hidden answer and the shot that sells it.",
   "explainer-video-prompt": "Writes the one prompt that makes the whole 30-second video: six shots, narrator, labels and sound. Fixes bad drafts.",
-  "explainer-render-and-post": "Draft cheap, upscale only the winner, then the caption, hashtags and AI label for posting."
+  "explainer-render-and-post": "Draft cheap, upscale only the winner, then the caption, hashtags and AI label for posting.",
+  "podcast-reel-plan": "Finds the best 30 to 60 seconds in a long recording, then plans the cut, the key words and the angles.",
+  "podcast-reel-angles": "Makes new camera angles from your own footage: cheap drafts first, full quality only for the ones you approve.",
+  "podcast-reel-motion-text": "Animated key words that move with what is said, sound effects and the before/after layout, rendered in code."
  }
 }

@@ -5,7 +5,9 @@ import { Foot, Head } from '@/components/chrome';
 import { Frame } from '@/components/frame';
 import { CHECK_MINUTES, PRICE_TEXT } from '@/lib/config';
 import { GROUPS, PACKS, packById } from '@/lib/packs';
+import { BeforeAfter } from '@/components/before-after';
 import { LiveMedia } from '@/components/live-media';
+import { Storyboard } from '@/components/storyboard';
 import { extrasOf } from '@/lib/extras';
 import { mediaOf } from '@/lib/media';
 import { sampleOf } from '@/lib/samples';
@@ -17,6 +19,9 @@ export async function generateMetadata({ params }: PageProps<'/packs/[id]'>): Pr
   const p = packById((await params).id);
   return p ? { title: `${p.title} pack`, description: `${p.tagline}. ${p.skills.length} AI skills for Claude, ChatGPT and other AI apps. ${PRICE_TEXT} by UPI.` } : {};
 }
+
+/** A file list drawn as a tree. */
+const tree = (root: string, items: string[]) => [`${root}.zip`, ...items.map((n, i) => `${i === items.length - 1 ? '└─' : '├─'} ${n}`)].join('\n');
 
 export default async function PackPage({ params }: PageProps<'/packs/[id]'>) {
   const p = packById((await params).id); if (!p) notFound();
@@ -37,18 +42,27 @@ export default async function PackPage({ params }: PageProps<'/packs/[id]'>) {
               <img className="avatar" src={m.photo} alt="" style={{ objectPosition: m.pos }} />
             </div>
             <div className="profile-bar">
-              <p className="handle">@{p.id.replace(/-and-/g, '.').replace(/-/g, '')}.pack</p>
-              <p className="profile-stats"><b>{p.skills.length}</b> skills · <b>1</b> ZIP · <a href={m.source} rel="noopener">video: Mixkit</a></p>
+              <p className="handle">{group?.label}</p>
+              <p className="profile-stats"><b>{p.skills.length}</b> skills · <b>1</b> ZIP · <b>{PRICE_TEXT}</b></p>
             </div>
           </section>
         )}
         <section className="pack-top">
           <div className="fr-holder">
-            <Frame id={p.id} video={s.video} poster={s.poster} big />
-            <p className="video-note">{s.video ? 'A sample of what this pack helped make.' : 'A sample of what this pack makes, drawn for illustration. A real example is on its way.'}</p>
+            {x.compare ? (
+              <>
+                <div className="hero-phone pack-phone"><video src={x.compare.after.src} poster={x.compare.after.poster} autoPlay muted loop playsInline preload="metadata" aria-label="A Reel made with this pack" /></div>
+                <p className="video-note">A Reel made with this pack’s workflow.</p>
+              </>
+            ) : (
+              <>
+                <Frame id={p.id} video={s.video} poster={s.poster} big />
+                <p className="video-note">{s.video ? 'A sample of what this pack helped make.' : 'A sample of what this pack makes, drawn for illustration.'}</p>
+              </>
+            )}
           </div>
           <div className="pack-copy">
-            <div className="pack-meta"><span className="pill">{p.skills.length} skills</span><span className="pill">{group?.label}</span><span className="pill">{x.tools ?? 'Claude · ChatGPT · Claude Code'}</span>{p.own && <span className="pill pill-own">Written by Yapchop</span>}</div>
+            <div className="pack-meta"><span className="pill">{p.skills.length} skills</span><span className="pill">{group?.label}</span><span className="pill">{x.tools ?? 'Claude · ChatGPT · Claude Code'}</span></div>
             <h1 className="h1" style={{ fontSize: 'clamp(36px, 5vw, 60px)' }}>{p.title}</h1>
             <p className="lede"><strong>{p.tagline}.</strong> {p.blurb}</p>
             <div className="ticket">
@@ -58,6 +72,21 @@ export default async function PackPage({ params }: PageProps<'/packs/[id]'>) {
             </div>
           </div>
         </section>
+
+        {x.compare && (
+          <section className="sec" style={{ paddingTop: 20 }}>
+            <h2 className="h2">Before and after</h2>
+            <p className="lede" style={{ marginTop: 10, marginBottom: 26 }}>A one-camera recording, and the Reel this pack’s workflow made from it.</p>
+            <BeforeAfter before={x.compare.before} after={x.compare.after} />
+          </section>
+        )}
+        {x.storyboard && m && (
+          <section className="sec" style={{ paddingTop: 20 }}>
+            <h2 className="h2">How a video is built</h2>
+            <p className="lede" style={{ marginTop: 10, marginBottom: 26 }}>Every video follows the same six shots. Click one to see what the camera shows and what the narrator says.</p>
+            <Storyboard beats={x.storyboard.beats} title={x.storyboard.title} />
+          </section>
+        )}
 
         <section className="sec" style={{ paddingTop: 20 }}>
           <h2 className="h2">The {p.skills.length} skills inside</h2>
@@ -74,33 +103,9 @@ export default async function PackPage({ params }: PageProps<'/packs/[id]'>) {
               <p className="lede">Unzip the pack. In Claude, open <b>Customize → Skills</b>, choose <b>Create skill → Upload a skill</b>, and upload each skill ZIP in the order above. Then ask: “{x.firstAsk ?? 'Set up my brand profile.'}”{x.extraFiles?.includes('ANY-CHATBOT-PROMPT.txt') && <> No skills in your app? Paste <b>ANY-CHATBOT-PROMPT.txt</b> into any chat instead.</>}</p>
               <Link href="/install" className="link">Steps for ChatGPT, Claude Code and others</Link>
             </div>
-            <pre className="tree" aria-label={`Inside ${p.id}.zip`}>{[`${p.id}.zip`, '├─ README.txt', '├─ LICENSE.txt', ...(x.extraFiles ?? []).map((n) => `├─ ${n}`), ...p.skills.slice(0, 5).map((k) => `├─ ${k.id}.zip`), p.skills.length > 5 ? `└─ … ${p.skills.length - 5} more` : '└─ CREDITS.txt'].join('\n')}</pre>
+            <pre className="tree" aria-label={`Inside ${p.id}.zip`}>{tree(p.id, ['README.txt', 'LICENSE.txt', ...(x.extraFiles ?? []), ...p.skills.slice(0, 5).map((k) => `${k.id}.zip`), ...(p.skills.length > 5 ? [`… ${p.skills.length - 5} more`] : []), ...(p.own ? ['CREDITS.txt'] : [])])}</pre>
           </div>
         </section>
-
-        {x.references && (
-          <section className="sec refs" style={{ paddingTop: 0 }}>
-            <h2 className="h2">{x.references.title}</h2>
-            <p className="lede" style={{ marginTop: 10 }}>{x.references.intro}</p>
-            <div className="refs-in">
-              {x.references.beats && (
-                <ol className="beats" aria-label="The six beats of a 30-second explainer">
-                  {x.references.beats.map(([t, name, line]) => <li key={t}><small>{t}</small><b>{name}</b><span>{line}</span></li>)}
-                </ol>
-              )}
-              <div className="ref-links">
-                {x.references.items.map((r) => (
-                  <a key={r.url} className="ref-link" href={r.url} target="_blank" rel="noopener noreferrer">
-                    <span className="ref-play" aria-hidden="true" />
-                    <span><b>{r.label}</b><small>{r.by}</small></span>
-                    <span className="ref-out" aria-hidden="true">↗</span>
-                  </a>
-                ))}
-                <p className="ref-note">Opens on higgsfield.ai. Not affiliated with Yapchop.</p>
-              </div>
-            </div>
-          </section>
-        )}
 
         <section className="sec" style={{ paddingTop: 0 }}>
           <h2 className="h2">Pairs well with</h2>

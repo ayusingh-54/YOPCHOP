@@ -29,7 +29,7 @@ export function Foot() {
       <div className="wrap foot-in">
         <div>
           <Mark />
-          <p className="foot-credit">Most of these packs come from the open-source <a href="https://github.com/social-media-skills/skills" rel="noopener">Social Media Skills</a> project by Frank Heijdenrijk, released under the MIT licence. Every ZIP includes that licence. We sort them into packs, explain them, show what they make, and deliver them to your inbox. The 3D Explainer Shorts pack is our own, under its own licence. Pack photos and videos come from <a href="https://mixkit.co" rel="noopener">Mixkit</a>.</p>
+          <p className="foot-credit">AI skill packs for creators and small brands. Pay by UPI, a person checks it, the pack lands in your inbox.</p>
         </div>
         <nav aria-label="Footer">
           <Link href="/install">Install guide</Link>
