@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Foot, Head } from '@/components/chrome';
-import { Frame } from '@/components/frame';
 import { CHECK_MINUTES, PRICE_TEXT } from '@/lib/config';
 import { GROUPS, PACKS, packById } from '@/lib/packs';
 import { BeforeAfter } from '@/components/before-after';
@@ -10,7 +9,6 @@ import { LiveMedia } from '@/components/live-media';
 import { Storyboard } from '@/components/storyboard';
 import { extrasOf } from '@/lib/extras';
 import { mediaOf } from '@/lib/media';
-import { sampleOf } from '@/lib/samples';
 
 export const generateStaticParams = () => PACKS.map((p) => ({ id: p.id }));
 export const dynamicParams = false;
@@ -25,7 +23,7 @@ const tree = (root: string, items: string[]) => [`${root}.zip`, ...items.map((n,
 
 export default async function PackPage({ params }: PageProps<'/packs/[id]'>) {
   const p = packById((await params).id); if (!p) notFound();
-  const s = sampleOf(p.id), m = mediaOf(p.id), x = extrasOf(p.id), group = GROUPS.find((g) => g.id === p.group);
+  const m = mediaOf(p.id), x = extrasOf(p.id), group = GROUPS.find((g) => g.id === p.group);
   const others = PACKS.filter((o) => o.id !== p.id && o.group === p.group).slice(0, 3);
   const more = others.length < 3 ? [...others, ...PACKS.filter((o) => o.id !== p.id && o.group !== p.group && o.rank < 10)].slice(0, 3) : others;
   const shared = PACKS.filter((o) => o.id !== p.id).length && p.skills.filter((k) => PACKS.some((o) => o.id !== p.id && o.skills.some((x) => x.id === k.id))).length;
@@ -34,19 +32,6 @@ export default async function PackPage({ params }: PageProps<'/packs/[id]'>) {
       <Head />
       <main id="main" className="wrap">
         <p className="crumbs"><Link href="/#packs">Packs</Link> / {group?.label}</p>
-        {m && (
-          <section className="profile" aria-label={`${p.title} profile`}>
-            <div className="cover-wrap">
-              <LiveMedia m={m} mode="cover" className="cover" />
-              {/* eslint-disable-next-line @next/next/no-img-element -- local photo */}
-              <img className="avatar" src={m.photo} alt="" style={{ objectPosition: m.pos }} />
-            </div>
-            <div className="profile-bar">
-              <p className="handle">{group?.label}</p>
-              <p className="profile-stats"><b>{p.skills.length}</b> skills · <b>1</b> ZIP · <b>{PRICE_TEXT}</b></p>
-            </div>
-          </section>
-        )}
         <section className="pack-top">
           <div className="fr-holder">
             {x.compare ? (
@@ -55,18 +40,15 @@ export default async function PackPage({ params }: PageProps<'/packs/[id]'>) {
                 <p className="video-note">A Reel made with this pack’s workflow.</p>
               </>
             ) : (
-              <>
-                <Frame id={p.id} video={s.video} poster={s.poster} big />
-                <p className="video-note">{s.video ? 'A sample of what this pack helped make.' : 'A sample of what this pack makes, drawn for illustration.'}</p>
-              </>
+              m && <LiveMedia m={m} mode="cover" className="pack-media" />
             )}
           </div>
           <div className="pack-copy">
             <div className="pack-meta"><span className="pill">{p.skills.length} skills</span><span className="pill">{group?.label}</span><span className="pill">{x.tools ?? 'Claude · ChatGPT · Claude Code'}</span></div>
-            <h1 className="h1" style={{ fontSize: 'clamp(36px, 5vw, 60px)' }}>{p.title}</h1>
+            <h1 className="h1 pack-title">{p.title}</h1>
             <p className="lede"><strong>{p.tagline}.</strong> {p.blurb}</p>
             <div className="ticket">
-              <p className="price">{PRICE_TEXT}<small>One payment, the whole pack, yours to keep.</small></p>
+              <p className="price">{PRICE_TEXT}<small>One payment for the whole pack. Yours to keep.</small></p>
               <Link href={`/buy/${p.id}`} className="btn">Buy this pack</Link>
               <p className="ticket-note">Pay by UPI, upload the screenshot, and the ZIP reaches your email within {CHECK_MINUTES} minutes.</p>
             </div>

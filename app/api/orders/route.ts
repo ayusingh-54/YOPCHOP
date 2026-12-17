@@ -1,3 +1,4 @@
+import { after } from 'next/server';
 import { MAX_SHOT_BYTES, upi } from '@/lib/config';
 import { packById } from '@/lib/packs';
 import { orders, type Order } from '@/lib/server/db';
@@ -17,7 +18,8 @@ const bad = (error: string, status = 400) => Response.json({ error }, { status }
 
 export async function POST(req: Request) {
   if (!(await sameOrigin())) return bad('Send the form from this website.', 403);
-  const ip = await caller(); if (tooMany(`order:${ip}`, 8, 60)) return bad('Too many orders from this connection. Try again in an hour, or write to us.', 429);
+  // A loose limit on attempts (mistakes included), and a strict one on real orders, counted after validation below.
+  const ip = await caller(); if (tooMany(`try:${ip}`, 40, 60)) return bad('Too many tries from this connection. Wait an hour, or write to us.', 429);
   if (!upi().id && process.env.NODE_ENV === 'production') return bad('Payments are not open yet. Please try again later.', 503);
   const f = await req.formData().catch(() => null); if (!f) return bad('The form did not arrive. Try again.');
   if (String(f.get('website') ?? '')) return bad('The form did not arrive. Try again.');
@@ -32,13 +34,15 @@ export async function POST(req: Request) {
   if (shot.size > MAX_SHOT_BYTES) return bad('That image is over 5 MB. Crop it or send a smaller screenshot.');
   const bytes = new Uint8Array(await shot.arrayBuffer()), ext = imageType(bytes);
   if (!ext) return bad('The screenshot must be a PNG, JPG or WebP image.');
+  if (tooMany(`order:${ip}`, 8, 60)) return bad('Too many orders from this connection. Try again in an hour, or write to us.', 429);
   if ((await orders.recentFrom(email, ip, Date.now() - 3600e3)) >= 5) return bad('You’ve sent several orders in the last hour. We’ll check those first.', 429);
 
   const id = orderId();
   const o: Order = { id, key: token(12), pack: pack.id, name, email, utr, shot: `${id}.${ext}`, state: 'waiting', note: '', created: Date.now(), decided: null, linkHash: null, linkExpires: null, downloads: 0, ip };
   try { await saveShot(o.shot, bytes); await orders.add(o); }
   catch (e) { console.error('[order] could not save', id, e); return bad('We couldn’t save your order just now. Try again in a minute.', 503); }
-  // The order is saved either way. An email that fails is logged, not shown to the buyer as a failed order.
-  await Promise.allSettled([mail.received(o), mail.newOrder(o)]).then((r) => r.forEach((x) => x.status === 'rejected' && console.error('[mail]', id, x.reason)));
+  // The order is saved either way, so the emails go out after the buyer gets their answer (faster checkout).
+  // An email that fails is logged, not shown to the buyer as a failed order; the order is on the admin page regardless.
+  after(() => Promise.allSettled([mail.received(o), mail.newOrder(o)]).then((r) => r.forEach((x) => x.status === 'rejected' && console.error('[mail]', id, x.reason))));
   return Response.json({ id, key: o.key });
 }

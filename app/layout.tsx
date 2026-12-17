@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: 'Ready-made skill packs that teach Claude, ChatGPT and other AI apps to plan, write and make your social media posts. ₹150 a pack, paid by UPI.',
   openGraph: { siteName: 'Yapchop Skills', type: 'website' },
 };
-export const viewport: Viewport = { themeColor: '#15182b' };
+export const viewport: Viewport = { themeColor: '#f6f5f1' };
 
 export default function Root({ children }: { children: React.ReactNode }) {
   return <html lang="en-IN" className={fontVars} data-scroll-behavior="smooth"><body>{children}</body></html>;

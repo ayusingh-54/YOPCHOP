@@ -34,14 +34,14 @@ async function send(to: string, subject: string, html: string, text: string, rep
 
 /** One plain layout for every email: works in Gmail, dark mode and phones. */
 function layout(title: string, body: string, button?: { href: string; label: string }) {
-  return `<!doctype html><html><body style="margin:0;background:#eceef6;padding:24px 12px;font-family:Arial,Helvetica,sans-serif;color:#15182b">
+  return `<!doctype html><html><body style="margin:0;background:#f6f5f1;padding:24px 12px;font-family:Arial,Helvetica,sans-serif;color:#17161a">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
-<table role="presentation" width="100%" style="max-width:540px;background:#ffffff;border-radius:16px" cellpadding="0" cellspacing="0"><tr><td style="padding:28px 28px 8px">
-<p style="margin:0 0 18px;font-size:20px;font-weight:800;letter-spacing:-0.5px">yap<span style="color:#3442e8">chop</span> <span style="font-size:11px;background:#ffb627;padding:3px 6px;border-radius:4px;letter-spacing:1px">SKILLS</span></p>
-<h1 style="margin:0 0 14px;font-size:22px;line-height:1.25">${title}</h1>
-<div style="font-size:15px;line-height:1.6;color:#2c3050">${body}</div>
-${button ? `<p style="margin:24px 0 8px"><a href="${esc(button.href)}" style="display:inline-block;background:#ffb627;color:#15182b;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:999px;border:2px solid #15182b">${esc(button.label)}</a></p>` : ''}
-</td></tr><tr><td style="padding:18px 28px 26px;font-size:12px;line-height:1.5;color:#7c819c"><a href="${siteUrl()}" style="color:#7c819c">${esc(siteUrl().replace(/^https?:\/\//, ''))}</a></td></tr></table>
+<table role="presentation" width="100%" style="max-width:540px;background:#ffffff;border-radius:14px;border:1px solid #dedbd3" cellpadding="0" cellspacing="0"><tr><td style="padding:28px 28px 8px">
+<p style="margin:0 0 18px;font-size:20px;font-weight:700;letter-spacing:-0.3px">yapchop <span style="font-size:14px;font-weight:400;color:#85828b">skills</span></p>
+<h1 style="margin:0 0 14px;font-size:22px;line-height:1.25;color:#17161a">${title}</h1>
+<div style="font-size:15px;line-height:1.6;color:#4d4b53">${body}</div>
+${button ? `<p style="margin:24px 0 8px"><a href="${esc(button.href)}" style="display:inline-block;background:#0b5d57;color:#ffffff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:10px">${esc(button.label)}</a></p>` : ''}
+</td></tr><tr><td style="padding:18px 28px 26px;font-size:12px;line-height:1.5;color:#85828b"><a href="${siteUrl()}" style="color:#85828b">${esc(siteUrl().replace(/^https?:\/\//, ''))}</a></td></tr></table>
 </td></tr></table></body></html>`;
 }
 const statusUrl = (o: Order) => `${siteUrl()}/order/${o.id}?k=${o.key}`;
@@ -60,7 +60,7 @@ export const mail = {
 
   /** The pack itself. */
   ready: (o: Order, link: string) => send(o.email, `Your ${title(o)} pack is ready`, layout(`Your ${esc(title(o))} pack is ready`,
-    `<p>Payment confirmed for order <b>${o.id}</b>. Download your ZIP with the button below.</p><p>The link works for ${LINK_DAYS} days and up to ${LINK_USES} downloads. Save the ZIP somewhere safe.</p><p><b>Next:</b> unzip it, then upload each skill ZIP to Claude (Customize → Skills → Create skill) in the order listed in README.txt. Step-by-step guide for every app: <a href="${siteUrl()}/install" style="color:#3442e8">${esc(siteUrl().replace(/^https?:\/\//, ''))}/install</a></p>`,
+    `<p>Payment confirmed for order <b>${o.id}</b>. Download your ZIP with the button below.</p><p>The link works for ${LINK_DAYS} days and up to ${LINK_USES} downloads. Save the ZIP somewhere safe.</p><p><b>Next:</b> unzip it, then upload each skill ZIP to Claude (Customize → Skills → Create skill) in the order listed in README.txt. Step-by-step guide for every app: <a href="${siteUrl()}/install" style="color:#0b5d57">${esc(siteUrl().replace(/^https?:\/\//, ''))}/install</a></p>`,
     { href: link, label: 'Download the ZIP' }), `Payment confirmed for order ${o.id}. Download your ${title(o)} pack: ${link}\nThe link works for ${LINK_DAYS} days and up to ${LINK_USES} downloads. Install guide: ${siteUrl()}/install`),
 
   /** From the admin page, to check the email settings work. */

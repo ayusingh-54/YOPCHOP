@@ -4,7 +4,7 @@ import { BeforeAfter } from '@/components/before-after';
 import { Storyboard } from '@/components/storyboard';
 import { PacksGrid } from '@/components/packs-grid';
 import { CHECK_MINUTES, PRICE_TEXT } from '@/lib/config';
-import { GROUPS, PACKS, UNIQUE_SKILLS } from '@/lib/packs';
+import { GROUPS, PACKS } from '@/lib/packs';
 import { mediaOf } from '@/lib/media';
 import { extrasOf } from '@/lib/extras';
 import { packById } from '@/lib/packs';
@@ -22,7 +22,7 @@ const FAQ: [string, string][] = [
 export default function Home() {
   const cards = PACKS.map((p) => ({ id: p.id, title: p.title, tagline: p.tagline, group: p.group, count: p.skills.length, media: mediaOf(p.id), isNew: Boolean(p.featured) }));
   const three = packById('3d-explainer-shorts')!, pod = packById('podcast-reels')!;
-  const sb = extrasOf(three.id).storyboard!, cmp = extrasOf(pod.id).compare!, m3 = mediaOf(three.id)!;
+  const sb = extrasOf(three.id).storyboard!, cmp = extrasOf(pod.id).compare!;
   return (
     <>
       <Head />
@@ -30,32 +30,23 @@ export default function Home() {
         <section className="hero">
           <div className="wrap hero-in">
             <div className="hero-copy">
-              <p className="eyebrow">AI skill packs · {PRICE_TEXT} each</p>
-              <h1 className="h1">Teach your AI to make <span className="h1-alt">the content.</span></h1>
-              <p className="lede">A pack is a set of skills you upload to Claude or ChatGPT once. After that, ask for a Reel from your podcast, a 3D explainer, or a week of posts, and it works like a specialist who knows the format and your voice.</p>
-              <div className="cta-row"><Link href="#new" className="btn">See what’s new</Link><Link href="#packs" className="btn btn-ghost">All {PACKS.length} packs</Link></div>
-              <dl className="hero-facts">
-                <div><dt>{PACKS.length}</dt><dd>packs</dd></div>
-                <div><dt>{UNIQUE_SKILLS}</dt><dd>skills</dd></div>
-                <div><dt>{CHECK_MINUTES} min</dt><dd>to your inbox</dd></div>
-              </dl>
+              <h1 className="h1">Make your AI <span className="h1-alt">good at content.</span></h1>
+              <p className="lede">A skill pack teaches Claude or ChatGPT one job properly: cutting a podcast into Reels, building a 3D explainer, writing a week of LinkedIn posts in your voice. Upload it once, then just ask.</p>
+              <div className="cta-row"><Link href="#packs" className="btn">Browse the {PACKS.length} packs</Link><Link href="#how" className="btn btn-ghost">How buying works</Link></div>
+              <p className="hero-line"><b>{PRICE_TEXT} a pack.</b> Pay by UPI, a person checks it, and the ZIP reaches your inbox within {CHECK_MINUTES} minutes.</p>
             </div>
-            <div className="hero-show">
+            <figure className="hero-show">
               <div className="hero-phone">
                 <video src={cmp.after.src} poster={cmp.after.poster} autoPlay muted loop playsInline preload="metadata" aria-label="A podcast Reel made with the Podcast Reels pack" />
               </div>
-              <Link href={`/packs/${pod.id}`} className="hero-tag hero-tag-a"><small>Made with</small><b>{pod.title}</b></Link>
-              <Link href={`/packs/${three.id}`} className="hero-tag hero-tag-b">
-                {/* eslint-disable-next-line @next/next/no-img-element -- small local photo */}
-                <img src={m3.photo} alt="" /><span><small>New</small><b>{three.title}</b></span>
-              </Link>
-            </div>
+              <figcaption>Cut from one wide camera with <Link href={`/packs/${pod.id}`}>{pod.title}</Link></figcaption>
+            </figure>
           </div>
         </section>
 
         <section className="sec feat" id="new">
           <div className="wrap">
-            <div className="sec-head"><p className="eyebrow">New</p><h2 className="h2">Two packs that make video</h2></div>
+            <div className="sec-head"><p className="label">New</p><h2 className="h2">Two packs that make video</h2></div>
             <article className="spot">
               <div className="spot-copy">
                 <h3 className="h3"><Link href={`/packs/${three.id}`}>{three.title}</Link></h3>
@@ -79,9 +70,9 @@ export default function Home() {
 
         <section className="sec how" id="how">
           <div className="wrap">
-            <h2 className="h2">From sample to inbox in four steps</h2>
-            <ol className="steps">
-              <li><b>Pick a pack</b><p>Look at the sample of what it makes and the list of skills inside.</p></li>
+            <div className="sec-head"><h2 className="h2">How buying works</h2><p className="lede">No account, no card. Four steps, and a real person on the other end.</p></div>
+            <ol className="steps" style={{ marginTop: 0 }}>
+              <li><b>Pick a pack</b><p>See what it makes and read the list of skills inside.</p></li>
               <li><b>Pay {PRICE_TEXT} by UPI</b><p>Scan the QR code with GPay, PhonePe, Paytm or any UPI app.</p></li>
               <li><b>Send the screenshot</b><p>Upload the payment screenshot with your name and email. Takes a minute.</p></li>
               <li><b>Get the ZIP</b><p>We check the payment and email you a download link within {CHECK_MINUTES} minutes.</p></li>
@@ -91,8 +82,8 @@ export default function Home() {
 
         <section className="sec" id="packs">
           <div className="wrap">
-            <div className="sec-head"><h2 className="h2">The packs</h2><p className="lede">Each pack is a set of skills that work together. New to skills? The Starter Kit sets up the brand profile the writing packs read.</p></div>
-            <PacksGrid cards={cards} groups={GROUPS} />
+            <div className="sec-head"><h2 className="h2">The packs</h2><p className="lede">Each pack is a set of skills that work together. Every one is {PRICE_TEXT}. New to skills? Start with the Starter Kit: it sets up the brand profile the writing packs read.</p></div>
+            <PacksGrid cards={cards} groups={GROUPS} price={PRICE_TEXT} />
           </div>
         </section>
 
@@ -118,8 +109,8 @@ export default function Home() {
         </section>
 
         <section className="sec" id="questions">
-          <div className="wrap narrow">
-            <h2 className="h2">Questions</h2>
+          <div className="wrap qa">
+            <div className="qa-side"><h2 className="h2">Questions</h2><p className="muted">Something else? Reply to any email we send you, or <Link href="/order">track your order</Link>.</p></div>
             <div className="faq">{FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
           </div>
         </section>
