@@ -5,7 +5,19 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 
 type Props = { pack: { id: string; title: string }; upi: { id: string; name: string; link: string; qr: string }; price: string; minutes: number; testMode: boolean };
 const EMAIL = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[a-z]{2,}$/i;
-const MAX = 5 * 1024 * 1024;
+const MAX = 4 * 1024 * 1024; // the host refuses uploads over about 4.5 MB
+const RAW_MAX = 25 * 1024 * 1024;
+
+/** Big screenshots are redrawn smaller as JPEG in the browser: still readable, and well under the upload limit. */
+async function shrink(f: File): Promise<File> {
+  if (f.size <= 1.5 * 1024 * 1024) return f;
+  const img = await createImageBitmap(f).catch(() => null); if (!img) return f;
+  const k = Math.min(1, 2000 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+  c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+  c.getContext('2d')?.drawImage(img, 0, 0, c.width, c.height); img.close();
+  const blob = await new Promise<Blob | null>((r) => c.toBlob(r, 'image/jpeg', 0.86));
+  return blob && blob.size < f.size ? new File([blob], f.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' }) : f;
+}
 
 /** Three short steps on one page: who you are, pay, send the screenshot. Nothing is saved until the last step. */
 export function Checkout({ pack, upi, price, minutes, testMode }: Props) {
@@ -21,10 +33,12 @@ export function Checkout({ pack, upi, price, minutes, testMode }: Props) {
   useEffect(() => { (step === 2 ? payRef : step === 3 ? shotRef : null)?.current?.focus(); }, [step]);
 
   const details = (e: FormEvent) => { e.preventDefault(); setTouched(true); if (!nameErr && !emailErr) setStep(2); };
-  const pick = (f: File | undefined | null) => {
-    setError(''); if (!f) return;
-    if (!/^image\/(png|jpe?g|webp)$/.test(f.type)) return setError('The screenshot must be a PNG, JPG or WebP image.');
-    if (f.size > MAX) return setError('That image is over 5 MB. Crop it or send a smaller screenshot.');
+  const pick = async (raw: File | undefined | null) => {
+    setError(''); if (!raw) return;
+    if (!/^image\/(png|jpe?g|webp)$/.test(raw.type)) return setError('The screenshot must be a PNG, JPG or WebP image.');
+    if (raw.size > RAW_MAX) return setError('That file is too big for a screenshot. Take a normal screenshot of the payment and send that.');
+    const f = await shrink(raw);
+    if (f.size > MAX) return setError('That image is over 4 MB. Crop it to the payment details and try again.');
     setShot(f); setPreview(URL.createObjectURL(f));
   };
   const copy = async () => { try { await navigator.clipboard.writeText(upi.id); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* the ID is on screen to type */ } };
@@ -37,7 +51,7 @@ export function Checkout({ pack, upi, price, minutes, testMode }: Props) {
     f.set('pack', pack.id); f.set('name', name.trim()); f.set('email', email.trim()); f.set('shot', shot);
     try {
       const r = await fetch('/api/orders', { method: 'POST', body: f }), b = await r.json().catch(() => ({}));
-      if (!r.ok) { setBusy(false); return setError(b.error ?? 'The order did not go through. Try again.'); }
+      if (!r.ok) { setBusy(false); return setError(b.error ?? (r.status === 413 ? 'That screenshot is too big to send. Crop it to the payment details and try again.' : 'The order did not go through. Try again.')); }
       router.push(`/order/${b.id}?k=${b.key}&new=1`);
     } catch { setBusy(false); setError('No connection. Check your internet and try again.'); }
   }
@@ -88,7 +102,7 @@ export function Checkout({ pack, upi, price, minutes, testMode }: Props) {
             ) : (
               <label className="drop" data-over={over} onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={(e) => { e.preventDefault(); setOver(false); pick(e.dataTransfer.files[0]); }}>
                 <input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => pick(e.target.files?.[0])} aria-label="Choose your payment screenshot" />
-                <b>Choose the screenshot</b><span>or drop it here · PNG, JPG or WebP, up to 5 MB</span>
+                <b>Choose the screenshot</b><span>or drop it here · PNG, JPG or WebP</span>
               </label>
             )}
             <div className="field"><label htmlFor="utr">UPI reference number <span className="muted">(optional)</span></label><input id="utr" name="utr" className="input" inputMode="numeric" value={utr} onChange={(e) => setUtr(e.target.value)} maxLength={30} placeholder="12 digits, e.g. 4321 8765 0912" /><span className="hint">Speeds up the check. Find it in the payment details as UTR or UPI Ref. No.</span></div>
